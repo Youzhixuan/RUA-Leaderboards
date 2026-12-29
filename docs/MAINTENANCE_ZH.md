@@ -50,6 +50,12 @@ Pages 在只读构建阶段还会运行 `npm run prerender`。它用 Chrome 直�
 4. 在 `results` 中按现有记录添加 `modelId`、`checkpoint`、`mode`、`protocol`、`source`、`average`。这里用百分数，VLA 快照用 0–1 分数。可选 `splits` 只收 `language/object/swap/task`，缺失省略，真实零分保留。用 `splitSource` 记录分项图表原文，使用 `checkpointUrl` 链接正确权重。不要从柱高或缺少的分项推算成绩。
 5. 运行 `npm run build:pro`、`npm test`、`npm run build`、`npm run test:browser`。检查 `git diff -- data/libero-pro`，将本地来源和生成文件一并提交。
 
+### 独立评测
+
+[Rehearse-4B 评测记录](REHEARSE_EVAL.md)给出了本地复核方法和分组依据。对于各扰动局数相同、各套件局数相同的四套件实测，使用 `suiteSuccesses` 记录每个扰动下的成功局数。套件键为 `spatial`、`obj`、`goal`、`l10`。构建时按协议分母计算分项与均值，页面保留两位小数。不要再手填 `average`、`splits` 或 `details`。800 局子集单独排名，计算总评测量时只计入完整的 8,000 局。
+
+原版 LIBERO 的复测在同一文件的 `liberoComparisons` 中用原模型 ID 关联。独立推理与作者轨迹回放分别使用 `independent` 和 `replay` 成功数。只有选中全部样本才显示对照。原榜排名、逐样本结果和回放仍取自上游。发布前复核评测报告、模型版本与原始记录，只提交已核实的汇总。
+
 ## 4. 修正与冲突
 
 修改人工录入成绩时更新 `local/results.json` 和相关证据，在 `notes` 解释版本与差异。对应上游的人工标注放进 `local/overrides.json`。其 `models` 只为已经核实的来源指定分类、协议和补充分项。别名只关联模型身份。待核实的新模式和 checkpoint 会触发检查。

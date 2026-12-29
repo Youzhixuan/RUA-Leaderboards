@@ -103,6 +103,15 @@ function adapt(js) {
   )
   change('n:e.length,label:`benchmarks`', 'n:e.length+1,label:`benchmarks`')
   change('f.note&&I.jsx(`p`,', 't.id==="libero"&&I.jsx(pro.FromLibero,{id:f.id}),f.note&&I.jsx(`p`,')
+  // The comparison covers the full panel only. Keep subset ranks and the original replay data intact.
+  change(
+    'e.submission&&I.jsx(`span`,{className:`flex max-sm:hidden`',
+    'n.id==="libero"&&r.all.n===a.length&&I.jsx(pro.Comparison,{id:e.id,compact:true}),e.submission&&I.jsx(`span`,{className:`flex max-sm:hidden`',
+  )
+  change(
+    'rollouts`})]}),!_&&I.jsxs(I.Fragment,',
+    'rollouts`})]}),t.id==="libero"&&y.all.n===i.length&&I.jsx(pro.Comparison,{id:f.id}),!_&&I.jsxs(I.Fragment,',
+  )
   change(
     'I.jsxs(`div`,{className:`flex items-center gap-2 sm:grid sm:grid-cols-2`',
     'I.jsx(pro.Theme,{}),I.jsxs(`div`,{className:`flex items-center gap-2 sm:grid sm:grid-cols-2`',

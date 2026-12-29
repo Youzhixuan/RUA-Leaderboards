@@ -15,12 +15,14 @@ export function createBoard({
   base,
   repo,
 }) {
-  const { results, protocols } = data
+  const { results, protocols, liberoComparisons } = data
   const root = '/libero-pro/'
   const path = (r) => root + 'model/' + r.modelId + '/'
   const count = new Set(results.map((r) => r.modelId)).size
   const axes = ['language', 'object', 'swap', 'task']
-  const rate = (n) => (n == null ? '—' : n + '%')
+  const metrics = { sem: 'Language', obj: 'Object', pos: 'Swap', task: 'Task', env: 'Environment' }
+  const rate = (n, measured = false) => (n == null ? '—' : (measured ? n.toFixed(2) : n) + '%')
+  const counts = (n, total) => n.toLocaleString('en-US') + ' / ' + total.toLocaleString('en-US')
   const label = (r) => [r.checkpoint, r.mode].filter(Boolean).join(' · ')
   const tab = { root: '/libero-pro', bench: { id: 'libero-pro', name: 'LIBERO-PRO', suites: [] } }
   const withTab = (sites) => {
@@ -70,12 +72,97 @@ export function createBoard({
   function FromLibero({ id }) {
     const rows = results.filter((r) => r.ruaId === id)
     if (!rows.length) return null
+    const kind = rows.every((r) => r.successes)
+      ? 'independent '
+      : rows.every((r) => r.sources[0].resultType === 'Paper Reported')
+        ? 'paper '
+        : ''
     return (
       <div className="mt-3 text-[13px] text-ink-2">
         <Link to={path(rows[0])} className="pro-link">
-          LIBERO-PRO · {rows.length} paper results
+          LIBERO-PRO · {rows.length} {kind}
+          {rows.length === 1 ? 'result' : 'results'}
         </Link>
       </div>
+    )
+  }
+  function useResultAnchor(active) {
+    React.useEffect(() => {
+      if (!active || !location.hash) return
+      const frame = requestAnimationFrame(() =>
+        document.getElementById(location.hash.slice(1))?.scrollIntoView(),
+      )
+      return () => cancelAnimationFrame(frame)
+    }, [active])
+  }
+  function Comparison({ id, compact }) {
+    const run = liberoComparisons[id]
+    useResultAnchor(!!run && !compact)
+    if (!run) return null
+    const { independentTotal, replayTotal, episodes, episodesPerSuite } = run
+    if (compact)
+      return (
+        <Link to={'/model/' + id + '/#independent'} className="pro-link text-[12px] text-ink-2">
+          Independent · {rate((100 * independentTotal) / episodes)}
+        </Link>
+      )
+    return (
+      <section
+        id="independent"
+        className="mt-6 rounded-xl border border-line bg-card px-4 py-3 pro-detail"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-medium">LIBERO reproduction</h2>
+          <External href={run.url}>GPU evaluation report</External>
+        </div>
+        <p className="mt-2">
+          The independent run generated new actions. Replaying the authors’ actions reproduced all{' '}
+          {episodes.toLocaleString('en-US')} outcomes. The rank and rollout viewer use the authors’ run.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="mt-4 w-full text-[13px] tnum comparison-table">
+            <thead>
+              <tr>
+                <th>Suite</th>
+                <th>Author replay</th>
+                <th>Independent</th>
+                <th>Δ (pp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries({
+                spatial: 'Spatial',
+                obj: 'Object',
+                goal: 'Goal',
+                l10: 'Long',
+                all: 'Average',
+              }).map(([k, name]) => {
+                const all = k === 'all'
+                const n = all ? episodes : episodesPerSuite
+                const a = all ? replayTotal : run.replay[k]
+                const b = all ? independentTotal : run.independent[k]
+                const delta = (100 * (b - a)) / n
+                return (
+                  <tr key={k} className={all ? 'font-semibold text-ink' : ''}>
+                    <td>{name}</td>
+                    {[a, b].map((v, i) => (
+                      <td key={i}>
+                        <span className="max-sm:hidden text-ink-3 font-normal">{counts(v, n)} · </span>
+                        {rate((100 * v) / n)}
+                      </td>
+                    ))}
+                    <td>
+                      {delta > 0 ? '+' : ''}
+                      {delta}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3">{run.notes}</p>
+      </section>
     )
   }
   function External({ href, children }) {
@@ -151,7 +238,9 @@ export function createBoard({
     const asc = query.get('order') === 'asc'
     const group = query.get('protocol')
     const matches = (r, skip) =>
-      ['type', 'interface', 'protocol'].every((k) => k === skip || !query.get(k) || query.get(k) === r[k])
+      ['type', 'interface', 'protocol'].every(
+        (k) => k === skip || !query.get(k) || query.get(k) === r[k],
+      )
     function change(values) {
       const next = new URLSearchParams(query)
       for (let [key, value] of Object.entries(values)) value ? next.set(key, value) : next.delete(key)
@@ -159,7 +248,7 @@ export function createBoard({
     }
     const groups = Object.entries(protocols).filter(([k]) => results.some((r) => r.protocol === k))
     const rows = results.filter((r) => matches(r))
-    const go = (r) => path(r) + (query.size ? '?' + query : '')
+    const go = (r) => path(r) + (query.size ? '?' + query : '') + (r.successes ? '#' + r.protocol : '')
     React.useEffect(() => {
       if (location.hash === '#board') document.getElementById('board')?.scrollIntoView()
     }, [])
@@ -302,7 +391,9 @@ export function createBoard({
                             className="border-b border-line last:border-0 hover:bg-[#fbfbfc]"
                           >
                             <td>
-                              {p.verified ? 1 + entries.filter((s) => s.average > r.average).length : '—'}
+                              {p.verified
+                                ? 1 + entries.filter((s) => s.average > r.average).length
+                                : '—'}
                             </td>
                             <td>
                               <div className="flex flex-wrap items-center gap-2">
@@ -327,11 +418,11 @@ export function createBoard({
                                   (r.average === max && p.verified ? 'font-semibold' : '')
                                 }
                               >
-                                {rate(r.average)}
+                                {rate(r.average, !!r.successes)}
                               </Link>
                             </td>
                             {axes.map((axis) => (
-                              <td key={axis}>{rate(r.splits[axis])}</td>
+                              <td key={axis}>{rate(r.splits[axis], !!r.successes)}</td>
                             ))}
                             <td>
                               <External href={r.sources[0].url}>
@@ -348,8 +439,8 @@ export function createBoard({
             })}
           </Frame>
           <p className="mt-4 text-[13px] text-ink-2">
-            Results from <External href={data.upstream.url}>VLA Leaderboard</External> and original
-            papers. Select a model to see its sources, protocol and available suite scores.
+            Results from <External href={data.upstream.url}>VLA Leaderboard</External>, original papers
+            and independent runs. Select a model for sources, protocols and suite scores.
           </p>
         </div>
       </>
@@ -359,6 +450,7 @@ export function createBoard({
     const { id } = useParams()
     const [query] = useSearchParams()
     const entries = results.filter((r) => r.modelId === id)
+    useResultAnchor(id)
     const model = entries[0]
     if (!model) return <div className="mx-auto max-w-site px-6 py-20">Model not found.</div>
     const labels = { paper: 'Paper', code: 'GitHub', project_page: 'Project', model: 'Hugging Face' }
@@ -391,30 +483,45 @@ export function createBoard({
         </div>
         {entries.map((r) => {
           const p = protocols[r.protocol]
+          const cols = Object.keys(metrics).filter(
+            (key) => !r.successes || Object.hasOwn(r.details, 'goal_' + key),
+          )
           return (
             <section
               key={r.key}
+              id={r.successes ? r.protocol : undefined}
               className="mt-6 rounded-xl border border-line bg-card px-6 py-6 pro-detail"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-medium">{label(r) || r.actionHead || model.name}</h2>
+                <h2 className="font-medium">
+                  {r.successes ? p.title : label(r) || r.actionHead || model.name}
+                </h2>
                 <Chip>{r.sources[0].resultType}</Chip>
                 {!p.verified && <Chip tone="warn">Protocol Unverified</Chip>}
               </div>
+              {r.successes && <p className="mt-1 text-[13px]">{label(r)}</p>}
               <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
                 {['average', ...axes].map((k) => (
                   <div key={k}>
                     <dt className="text-[13px] text-ink-2">{k[0].toUpperCase() + k.slice(1)}</dt>
                     <dd className="display text-[24px] tnum">
-                      {rate(k === 'average' ? r.average : r.splits[k])}
+                      {rate(k === 'average' ? r.average : r.splits[k], !!r.successes)}
                     </dd>
+                    {r.successes && (k === 'average' || k in r.successes) && (
+                      <dd className="text-[12px] tnum text-ink-3">
+                        {k === 'average'
+                          ? counts(r.total, p.episodes)
+                          : counts(r.successes[k], p.splits[k])}
+                      </dd>
+                    )}
                   </div>
                 ))}
               </dl>
               <p className="mt-4">
-                {p.title} · {p.description} {p.url && <External href={p.url}>Protocol</External>}
+                {!r.successes && p.title + ' · '}
+                {p.description} {p.url && <External href={p.url}>Protocol</External>}
               </p>
-              {p.splits && (
+              {p.splits && !r.successes && (
                 <p>
                   {Object.entries(p.splits)
                     .map(([k, n]) => k + ' ' + n)
@@ -429,8 +536,8 @@ export function createBoard({
                     <thead>
                       <tr>
                         <th>Suite</th>
-                        {['Language', 'Object', 'Swap', 'Task', 'Environment'].map((k) => (
-                          <th key={k}>{k}</th>
+                        {cols.map((k) => (
+                          <th key={k}>{metrics[k]}</th>
                         ))}
                       </tr>
                     </thead>
@@ -439,11 +546,11 @@ export function createBoard({
                         goal: 'Goal',
                         spatial: 'Spatial',
                         obj: 'Object',
-                        l10: 'LIBERO-10',
+                        l10: r.successes ? 'Long' : 'LIBERO-10',
                       }).map(([k, name]) => (
                         <tr key={k}>
                           <td>{name}</td>
-                          {['sem', 'obj', 'pos', 'task', 'env'].map((a) => (
+                          {cols.map((a) => (
                             <td key={a}>{rate(r.details[k + '_' + a])}</td>
                           ))}
                         </tr>
@@ -513,6 +620,7 @@ export function createBoard({
     Board,
     Details,
     FromLibero,
+    Comparison,
     withTab,
     Theme,
     meta,

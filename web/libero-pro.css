@@ -115,12 +115,19 @@
 }
 .pro-detail table :is(td, th) {
   text-align: right;
+  white-space: nowrap;
   padding: 6px 16px;
   border-bottom: 1px solid var(--color-line);
 }
 .pro-detail table :is(td, th):first-child {
   text-align: left;
   padding-left: 0;
+}
+.pro-detail[id] {
+  scroll-margin-top: 86px;
+}
+.pro-detail .comparison-table :is(td, th) {
+  padding-inline: 4px;
 }
 .theme-switch {
   border: 1px solid var(--color-line-strong);
@@ -140,6 +147,15 @@
   }
 }
 @media (max-width: 640px) {
+  .pro-detail table {
+    font-size: 12px;
+  }
+  .pro-detail table :is(td, th) {
+    padding-inline: 5px;
+  }
+  .pro-detail .comparison-table :is(td, th) {
+    padding-inline: 2px;
+  }
   footer.frame {
     overflow-x: clip;
   }

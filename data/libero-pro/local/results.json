@@ -82,6 +82,24 @@
       "family": "PEAR",
       "type": "RUA",
       "ruaId": "pear-27b"
+    },
+    "rehearse-4b": {
+      "name": "Rehearse-4B",
+      "type": "RUA",
+      "ruaId": "rehearse-4b",
+      "links": {
+        "code": "https://github.com/JayCheng113/Rehearse-4B",
+        "model": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO/tree/c8113d0439852ced6cd008d0185ed466324f2100"
+      }
+    }
+  },
+  "liberoComparisons": {
+    "rehearse-4b": {
+      "source": "rehearse",
+      "episodesPerSuite": 500,
+      "independent": { "spatial": 441, "obj": 496, "goal": 434, "l10": 359 },
+      "replay": { "spatial": 444, "obj": 494, "goal": 434, "l10": 371 },
+      "notes": "The RTX 4090 run solved 13 fewer episodes, including 12 fewer in Long. Hardware and concurrency differed from the authors’ setup. The cause of the gap is unknown."
     }
   },
   "results": [
@@ -250,6 +268,32 @@
       },
       "notes": "SPAR Table 3 also lists this value. The more specific PEAR Appendix C protocol is shown separately from SPAR’s 1,510 episodes. The two sources do not establish that the runs are identical.",
       "alsoListed": "spar"
+    },
+    {
+      "modelId": "rehearse-4b",
+      "checkpoint": "LIBERO SFT · step 2,560",
+      "mode": "Greedy (no thinking)",
+      "protocol": "pear-8000",
+      "source": "rehearse",
+      "suiteSuccesses": {
+        "language": { "spatial": 447, "obj": 497, "goal": 428, "l10": 359 },
+        "object": { "spatial": 439, "obj": 451, "goal": 365, "l10": 247 },
+        "swap": { "spatial": 121, "obj": 204, "goal": 47, "l10": 19 },
+        "task": { "spatial": 224, "obj": 40, "goal": 88, "l10": 27 }
+      },
+      "notes": "Closed-loop inference on RTX 4090 GPUs. Each perturbation covers 40 tasks and initial states 0–49. Timeouts and invalid actions count as failures. The 800-episode subset below comes from this run."
+    },
+    {
+      "modelId": "rehearse-4b",
+      "checkpoint": "LIBERO SFT · step 2,560",
+      "mode": "Greedy (no thinking)",
+      "protocol": "task-swap-800",
+      "source": "rehearse",
+      "suiteSuccesses": {
+        "swap": { "spatial": 22, "obj": 42, "goal": 12, "l10": 2 },
+        "task": { "spatial": 43, "obj": 7, "goal": 18, "l10": 4 }
+      },
+      "notes": "These episodes are part of the 8,000-episode evaluation. Each suite contributes 100 episodes per perturbation."
     }
   ]
 }

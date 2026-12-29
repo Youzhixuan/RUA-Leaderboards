@@ -42,8 +42,26 @@
         "none",
         "env"
       ],
-      "description": "PEAR reports 2,000 episodes per perturbation. The mean excludes unperturbed tasks and environment changes.",
+      "description": "Each perturbation has 2,000 episodes across all four suites. The mean gives each perturbation equal weight and excludes original tasks and environment changes.",
       "url": "https://arxiv.org/html/2611.18562v2#A3.T3"
+    },
+    "task-swap-800": {
+      "title": "Swap and Task · 800 episodes",
+      "verified": true,
+      "episodes": 800,
+      "aggregation": "macro",
+      "splits": {
+        "swap": 400,
+        "task": 400
+      },
+      "excluded": [
+        "none",
+        "env",
+        "language",
+        "object"
+      ],
+      "description": "All four suites, 40 tasks per perturbation and initial states 1–10 per task. The two success rates have equal weight.",
+      "url": "https://arxiv.org/html/2611.32016#A1.T1"
     },
     "pear-suites": {
       "title": "Four perturbations · suite averages",
@@ -102,6 +120,29 @@
       "title": "Other reports",
       "verified": false,
       "description": "The source does not establish a comparable evaluation protocol. These entries have no rank."
+    }
+  },
+  "liberoComparisons": {
+    "rehearse-4b": {
+      "source": "rehearse",
+      "episodesPerSuite": 500,
+      "independent": {
+        "spatial": 441,
+        "obj": 496,
+        "goal": 434,
+        "l10": 359
+      },
+      "replay": {
+        "spatial": 444,
+        "obj": 494,
+        "goal": 434,
+        "l10": 371
+      },
+      "notes": "The RTX 4090 run solved 13 fewer episodes, including 12 fewer in Long. Hardware and concurrency differed from the authors’ setup. The cause of the gap is unknown.",
+      "url": "https://github.com/Youzhixuan/RUA-Leaderboards/blob/main/docs/REHEARSE_EVAL.md",
+      "episodes": 2000,
+      "independentTotal": 1730,
+      "replayTotal": 1743
     }
   },
   "results": [
@@ -630,6 +671,150 @@
           "verifiedVersion": "v2",
           "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
           "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "rehearse-4b",
+      "name": "Rehearse-4B",
+      "params": "4B",
+      "type": "RUA",
+      "interface": "json",
+      "ruaId": "rehearse-4b",
+      "links": {
+        "code": "https://github.com/JayCheng113/Rehearse-4B",
+        "model": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO/tree/c8113d0439852ced6cd008d0185ed466324f2100"
+      },
+      "modelId": "rehearse-4b",
+      "checkpoint": "LIBERO SFT · step 2,560",
+      "mode": "Greedy (no thinking)",
+      "protocol": "pear-8000",
+      "source": "rehearse",
+      "suiteSuccesses": {
+        "language": {
+          "spatial": 447,
+          "obj": 497,
+          "goal": 428,
+          "l10": 359
+        },
+        "object": {
+          "spatial": 439,
+          "obj": 451,
+          "goal": 365,
+          "l10": 247
+        },
+        "swap": {
+          "spatial": 121,
+          "obj": 204,
+          "goal": 47,
+          "l10": 19
+        },
+        "task": {
+          "spatial": 224,
+          "obj": 40,
+          "goal": 88,
+          "l10": 27
+        }
+      },
+      "notes": "Closed-loop inference on RTX 4090 GPUs. Each perturbation covers 40 tasks and initial states 0–49. Timeouts and invalid actions count as failures. The 800-episode subset below comes from this run.",
+      "average": 50.0375,
+      "splits": {
+        "language": 86.55,
+        "object": 75.1,
+        "swap": 19.55,
+        "task": 18.95
+      },
+      "details": {
+        "spatial_sem": 89.4,
+        "obj_sem": 99.4,
+        "goal_sem": 85.6,
+        "l10_sem": 71.8,
+        "spatial_obj": 87.8,
+        "obj_obj": 90.2,
+        "goal_obj": 73,
+        "l10_obj": 49.4,
+        "spatial_pos": 24.2,
+        "obj_pos": 40.8,
+        "goal_pos": 9.4,
+        "l10_pos": 3.8,
+        "spatial_task": 44.8,
+        "obj_task": 8,
+        "goal_task": 17.6,
+        "l10_task": 5.4
+      },
+      "successes": {
+        "language": 1731,
+        "object": 1502,
+        "swap": 391,
+        "task": 379
+      },
+      "total": 4003,
+      "key": "[\"libero-pro\",\"rehearse-4b\",\"LIBERO SFT · step 2,560\",\"Greedy (no thinking)\",\"pear-8000\",null]",
+      "sources": [
+        {
+          "label": "GPU evaluation report",
+          "url": "https://github.com/Youzhixuan/RUA-Leaderboards/blob/main/docs/REHEARSE_EVAL.md",
+          "resultType": "Independent Run"
+        }
+      ]
+    },
+    {
+      "id": "rehearse-4b",
+      "name": "Rehearse-4B",
+      "params": "4B",
+      "type": "RUA",
+      "interface": "json",
+      "ruaId": "rehearse-4b",
+      "links": {
+        "code": "https://github.com/JayCheng113/Rehearse-4B",
+        "model": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO/tree/c8113d0439852ced6cd008d0185ed466324f2100"
+      },
+      "modelId": "rehearse-4b",
+      "checkpoint": "LIBERO SFT · step 2,560",
+      "mode": "Greedy (no thinking)",
+      "protocol": "task-swap-800",
+      "source": "rehearse",
+      "suiteSuccesses": {
+        "swap": {
+          "spatial": 22,
+          "obj": 42,
+          "goal": 12,
+          "l10": 2
+        },
+        "task": {
+          "spatial": 43,
+          "obj": 7,
+          "goal": 18,
+          "l10": 4
+        }
+      },
+      "notes": "These episodes are part of the 8,000-episode evaluation. Each suite contributes 100 episodes per perturbation.",
+      "average": 18.75,
+      "splits": {
+        "swap": 19.5,
+        "task": 18
+      },
+      "details": {
+        "spatial_pos": 22,
+        "obj_pos": 42,
+        "goal_pos": 12,
+        "l10_pos": 2,
+        "spatial_task": 43,
+        "obj_task": 7,
+        "goal_task": 18,
+        "l10_task": 4
+      },
+      "successes": {
+        "swap": 78,
+        "task": 72
+      },
+      "total": 150,
+      "key": "[\"libero-pro\",\"rehearse-4b\",\"LIBERO SFT · step 2,560\",\"Greedy (no thinking)\",\"task-swap-800\",null]",
+      "sources": [
+        {
+          "label": "GPU evaluation report",
+          "url": "https://github.com/Youzhixuan/RUA-Leaderboards/blob/main/docs/REHEARSE_EVAL.md",
+          "resultType": "Independent Run"
         }
       ]
     },

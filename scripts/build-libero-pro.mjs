@@ -1,4 +1,4 @@
-// The only join between the two registries and our paper annotations. No network access.
+// Join the two registries with paper annotations and independent evaluations offline.
 import assert from 'node:assert/strict'
 import { readFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -18,6 +18,40 @@ const text = (s) => typeof s === 'string' && s.trim().length > 0
 const url = (u) => assert(text(u) && new URL(u).protocol === 'https:', 'Unsafe source URL: ' + u)
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
 const axes = ['language', 'object', 'swap', 'task']
+const suiteIds = ['spatial', 'obj', 'goal', 'l10']
+
+function suiteTotal(counts, perSuite) {
+  assert(Number.isInteger(perSuite) && perSuite > 0)
+  assert.deepEqual(Object.keys(counts).sort(), [...suiteIds].sort(), 'Missing or unknown suite')
+  let total = 0
+  for (const n of Object.values(counts)) {
+    assert(Number.isInteger(n) && n >= 0 && n <= perSuite, 'Invalid suite success count')
+    total += n
+  }
+  return total
+}
+
+// Counts are the sole input for balanced, four-suite runs. Keep full precision until rendering.
+function fromCounts(row, protocol) {
+  const keys = { language: 'sem', object: 'obj', swap: 'pos', task: 'task' }
+  assert(protocol?.verified && protocol.aggregation === 'macro' && protocol.splits)
+  assert.equal(new Set(Object.values(protocol.splits)).size, 1, 'Unequal split sizes')
+  assert.deepEqual(Object.keys(row.suiteSuccesses).sort(), Object.keys(protocol.splits).sort())
+  assert(!('average' in row || 'splits' in row || 'details' in row), 'Conflicting rate inputs')
+  const splits = {}
+  const details = {}
+  const successes = {}
+  let total = 0
+  for (const [axis, episodes] of Object.entries(protocol.splits)) {
+    const counts = row.suiteSuccesses[axis]
+    const perSuite = episodes / suiteIds.length
+    successes[axis] = suiteTotal(counts, perSuite)
+    total += successes[axis]
+    splits[axis] = (100 * successes[axis]) / episodes
+    for (const suite of suiteIds) details[suite + '_' + keys[axis]] = (100 * counts[suite]) / perSuite
+  }
+  return { ...row, average: (100 * total) / protocol.episodes, splits, details, successes, total }
+}
 
 function percent(value, unit) {
   assert(
@@ -118,7 +152,14 @@ export function build({ snapshot, local, config, overrides, agents }) {
       refs.every((r) => r && text(r.url)) && Object.hasOwn(protocols, row.protocol),
       'Missing source or protocol for ' + model.id,
     )
-    for (const s of [row.mode, row.checkpoint, row.notes, model.params, model.organization, model.family])
+    for (const s of [
+      row.mode,
+      row.checkpoint,
+      row.notes,
+      model.params,
+      model.organization,
+      model.family,
+    ])
       assert(s == null || text(s), 'Invalid metadata for ' + model.id)
     const key = JSON.stringify([
       config.benchmark,
@@ -170,7 +211,8 @@ export function build({ snapshot, local, config, overrides, agents }) {
   for (const row of local.results) {
     const refs = [sources[row.source]]
     if (row.alsoListed) refs.push(sources[row.alsoListed])
-    add(row, refs, local.unit)
+    if (row.suiteSuccesses) add(fromCounts(row, protocols[row.protocol]), refs, 'percent')
+    else add(row, refs, local.unit)
   }
 
   for (const score of snapshot.scores) {
@@ -264,6 +306,19 @@ export function build({ snapshot, local, config, overrides, agents }) {
   }
   const results = [...rows.values()]
   assert(results.length && results.every((r) => r.sources.length))
+  const liberoComparisons = {}
+  for (const [id, run] of Object.entries(local.liberoComparisons ?? {})) {
+    assert(agents.some((a) => a.id === id) && text(sources[run.source]?.url))
+    const { episodesPerSuite } = run
+    assert.equal(episodesPerSuite, 500)
+    liberoComparisons[id] = {
+      ...run,
+      url: sources[run.source].url,
+      episodes: episodesPerSuite * suiteIds.length,
+      independentTotal: suiteTotal(run.independent, episodesPerSuite),
+      replayTotal: suiteTotal(run.replay, episodesPerSuite),
+    }
+  }
   return {
     benchmark: config.benchmark,
     unit: 'percent',
@@ -271,6 +326,7 @@ export function build({ snapshot, local, config, overrides, agents }) {
     paper: config.paper,
     upstream: { sha: snapshot.sha, syncedAt: snapshot.syncedAt, url: snapshot.benchmarkUrl },
     protocols,
+    liberoComparisons,
     results,
   }
 }

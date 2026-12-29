@@ -50,6 +50,7 @@ This fork of [Littleor/RUA-Leaderboards](https://github.com/Littleor/RUA-Leaderb
 - Filter by model type, action interface and evaluation protocol. Each comparable group has its own ranks. Unverified protocols show published scores without ranks.
 - The [VLA Leaderboard import](docs/VLA_SOURCES.md) is a static extract of the LIBERO-PRO registry. The [paper audit](docs/SPAR_SOURCES.md) covers SPAR, its baselines and PEAR. Published aggregates have no episode viewer.
 - [SPAR Table 3](https://arxiv.org/html/2612.22941v2#S5.T3) gives 80.25% Fast and 78.11% Think after RL, and 68.86% Fast and 73.95% Think after Co-SFT. These results use 1,510 perturbed episodes and a four-category macro-average.
+- The [Rehearse-4B independent evaluation](docs/REHEARSE_EVAL.md) covered 10,000 closed-loop episodes. [LIBERO-PRO](https://youzhixuan.github.io/RUA-Leaderboards/libero-pro/model/rehearse-4b/) scored **50.04%** across 8,000 episodes and **18.75%** on the 800-episode Task and Swap subset. On [LIBERO](https://youzhixuan.github.io/RUA-Leaderboards/model/rehearse-4b/#independent), fresh inference scored **86.5%**. Replaying the authors’ actions reproduced their **87.2%**.
 
 ### Build and sync
 

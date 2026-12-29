@@ -54,6 +54,41 @@ try {
   assert.match(await top.innerText(), /SPAR-9B-RL-LIBERO-Fast/)
   assert.match(await top.innerText(), /98\.9/)
   await shot('libero')
+  const original = p.locator('#board tbody tr').filter({ hasText: 'Rehearse-4B' })
+  assert.equal(await original.count(), 1)
+  assert.equal(await original.locator('td').nth(3).innerText(), '87.2')
+  if (!(await original.isVisible())) await p.getByRole('button', { name: /Show all .* agents/ }).click()
+  await original.getByText('Independent · 86.5%').click()
+  const comparison = p.locator('#independent')
+  await comparison.waitFor()
+  await p.waitForFunction(() => document.querySelector('#independent').getBoundingClientRect().top < 150)
+  assert.match(await comparison.innerText(), /1,743 \/ 2,000 · 87.15%/)
+  assert.match(await comparison.innerText(), /1,730 \/ 2,000 · 86.5%/)
+  assert.match(await comparison.innerText(), /-0\.65/)
+  assert.ok(await p.locator('a[href*="/sample/rehearse-4b/"]').count())
+  await shot('rehearse-libero')
+  await p.getByText('LIBERO-PRO · 2 independent results').click()
+  await p.locator('#pear-8000').waitFor()
+  assert.equal(await p.locator('.pro-detail').count(), 2)
+  assert.equal(await p.locator('a[href*="/sample/"]').count(), 0)
+  assert.equal(await p.locator('a[href$="/docs/REHEARSE_EVAL.md"]').count(), 2)
+  assert.match(await p.locator('#pear-8000').innerText(), /4,003 \/ 8,000/)
+  assert.match(await p.locator('#task-swap-800').innerText(), /150 \/ 800/)
+  await p.locator('#pear-8000').evaluate((el) => el.scrollIntoView())
+  await shot('rehearse-pro')
+  await open('?subset=first%3A10')
+  await p
+    .getByText(/400 samples/)
+    .first()
+    .waitFor()
+  assert.equal(await original.getByText(/Independent/).count(), 0)
+  await open('model/rehearse-4b/?subset=first%3A10')
+  await p
+    .getByText(/400 samples/)
+    .first()
+    .waitFor()
+  assert.equal(await comparison.count(), 0)
+  await open('')
   await p.locator('#board th button').filter({ hasText: 'Object' }).first().click()
   await p.locator('#board th button').filter({ hasText: 'Average' }).first().click()
   await press('Type', 'Code as policy')
@@ -98,7 +133,42 @@ try {
   )
   await shot('libero-pro-filtered')
   await p.locator('.pro-select').selectOption('pear-8000')
-  assert.equal(await table.count(), 1)
+  assert.equal(
+    await table.count(),
+    data.results.filter((r) => r.protocol === 'pear-8000' && r.type === 'RUA' && r.interface === 'json')
+      .length,
+  )
+  const measured = table.filter({ hasText: 'Rehearse-4B' })
+  assert.equal(await measured.count(), 1)
+  assert.deepEqual((await measured.locator('td').allTextContents()).slice(4), [
+    '50.04%',
+    '86.55%',
+    '75.10%',
+    '19.55%',
+    '18.95%',
+    'Independent Run',
+  ])
+  const better = data.results.filter(
+    (r) =>
+      r.protocol === 'pear-8000' && r.type === 'RUA' && r.interface === 'json' && r.average > 50.0375,
+  )
+  assert.equal(await measured.locator('td').first().innerText(), String(1 + better.length))
+  await shot('rehearse-board')
+  await p.locator('.pro-select').selectOption('task-swap-800')
+  assert.deepEqual((await measured.locator('td').allTextContents()).slice(4), [
+    '18.75%',
+    '—',
+    '—',
+    '19.50%',
+    '18.00%',
+    'Independent Run',
+  ])
+  await measured.getByText('18.75%').click()
+  await p.waitForURL(/#task-swap-800$/)
+  await p.locator('#task-swap-800').waitFor()
+  await p.getByRole('link', { name: '← LIBERO-PRO' }).click()
+  await p.locator('.pro-select').waitFor()
+  assert.equal(await p.locator('.pro-select').inputValue(), 'task-swap-800')
   await p.getByRole('button', { name: /Clear/ }).click()
   await press('Type', 'VLA')
   assert.equal(await table.count(), data.results.filter((r) => r.type === 'VLA').length)
@@ -130,6 +200,10 @@ try {
     .first()
     .evaluate((s) => window.scrollTo(0, s.getBoundingClientRect().top + window.scrollY - 76))
   await shot('mobile-table')
+  await open('libero-pro/model/rehearse-4b/#pear-8000')
+  await p.locator('#pear-8000').evaluate((el) => el.scrollIntoView())
+  assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await shot('rehearse-mobile')
   for (const route of ['news/', 'submit/', 'robodojo/', 'robodojo-realtime/', 'robolab/'])
     await open(route)
   await p.setViewportSize({ width: 1440, height: 1000 })

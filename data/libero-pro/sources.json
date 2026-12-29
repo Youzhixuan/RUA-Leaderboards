@@ -36,8 +36,21 @@
         "none",
         "env"
       ],
-      "description": "PEAR reports 2,000 episodes per perturbation. The mean excludes unperturbed tasks and environment changes.",
+      "description": "Each perturbation has 2,000 episodes across all four suites. The mean gives each perturbation equal weight and excludes original tasks and environment changes.",
       "url": "https://arxiv.org/html/2611.18562v2#A3.T3"
+    },
+    "task-swap-800": {
+      "title": "Swap and Task · 800 episodes",
+      "verified": true,
+      "episodes": 800,
+      "aggregation": "macro",
+      "splits": {
+        "swap": 400,
+        "task": 400
+      },
+      "excluded": ["none", "env", "language", "object"],
+      "description": "All four suites, 40 tasks per perturbation and initial states 1–10 per task. The two success rates have equal weight.",
+      "url": "https://arxiv.org/html/2611.32016#A1.T1"
     },
     "pear-suites": {
       "title": "Four perturbations · suite averages",
@@ -99,6 +112,11 @@
     }
   },
   "sources": {
+    "rehearse": {
+      "label": "GPU evaluation report",
+      "url": "https://github.com/Youzhixuan/RUA-Leaderboards/blob/main/docs/REHEARSE_EVAL.md",
+      "resultType": "Independent Run"
+    },
     "spar": {
       "label": "Original Paper",
       "paper": "https://arxiv.org/abs/2612.22941",

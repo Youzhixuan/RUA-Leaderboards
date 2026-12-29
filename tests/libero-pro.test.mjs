@@ -79,6 +79,67 @@ test('the four SPAR results carry Table 3 evidence and never borrow LIBERO sampl
   assert.equal(samples.filter(s => s.endsWith(',1')).length, 1978)
 })
 
+test('Rehearse uses one identity, precise counts and two distinct evaluation protocols', async () => {
+  const board = build(inputs())
+  const rows = board.results.filter(r => r.modelId === 'rehearse-4b')
+  assert.equal(rows.length, 2)
+  for (const r of rows) {
+    assert.equal(r.type, 'RUA')
+    assert.equal(r.interface, 'json')
+    assert.equal(r.params, '4B')
+    assert.equal(r.ruaId, 'rehearse-4b')
+    assert.equal(r.sources[0].resultType, 'Independent Run')
+    assert.ok(r.sources[0].url.endsWith('/docs/REHEARSE_EVAL.md'))
+    assert.ok(board.protocols[r.protocol].verified)
+    assert.ok(board.protocols[r.protocol].excluded.includes('env'))
+  }
+  const full = rows.find(r => r.protocol === 'pear-8000')
+  const subset = rows.find(r => r.protocol === 'task-swap-800')
+  assert.equal(full.average, 50.0375)
+  assert.equal(full.total, 4003)
+  assert.deepEqual(full.successes, { language: 1731, object: 1502, swap: 391, task: 379 })
+  assert.deepEqual(full.splits, { language: 86.55, object: 75.1, swap: 19.55, task: 18.95 })
+  assert.equal(full.details.spatial_sem, 89.4)
+  assert.equal(full.details.l10_task, 5.4)
+  assert.equal(subset.total, 150)
+  assert.equal(subset.average, 18.75)
+  assert.deepEqual(subset.successes, { swap: 78, task: 72 })
+  assert.deepEqual(subset.splits, { swap: 19.5, task: 18 })
+  for (const [axis, counts] of Object.entries(subset.suiteSuccesses)) {
+    for (const [suite, n] of Object.entries(counts)) {
+      const extra = full.suiteSuccesses[axis][suite] - n
+      assert.ok(extra >= 0 && extra <= 400)
+    }
+  }
+  const run = board.liberoComparisons['rehearse-4b']
+  assert.equal(run.episodes + board.protocols[full.protocol].episodes, 10000)
+  assert.equal(run.independentTotal, 1730)
+  assert.equal(run.replayTotal, 1743)
+  assert.equal(100 * (run.independentTotal - run.replayTotal) / run.episodes, -0.65)
+  const csv = await readFile('data/libero/results/rehearse-4b.csv', 'utf8')
+  const samples = csv.trim().split(/\r?\n/).slice(1)
+  for (const [suite, key] of Object.entries({ spatial: 'spatial', object: 'obj', goal: 'goal', long: 'l10' })) {
+    const rows = samples.filter(s => s.startsWith(suite + '-'))
+    assert.equal(rows.length, run.episodesPerSuite)
+    assert.equal(rows.filter(s => s.endsWith(',1')).length, run.replay[key])
+  }
+})
+
+test('partial or inconsistent independent runs cannot generate scores', () => {
+  for (const mutate of [
+    r => { delete r.suiteSuccesses.swap },
+    r => { delete r.suiteSuccesses.swap.goal },
+    r => { r.suiteSuccesses.task.obj = 501 },
+    r => { r.suiteSuccesses.task.l10 = 1.5 },
+    r => { r.protocol = 'macro-1510' },
+    r => { r.average = 50.04 },
+  ]) {
+    const data = inputs()
+    mutate(data.local.results.find(r => r.modelId === 'rehearse-4b' && r.protocol === 'pear-8000'))
+    assert.throws(() => build(data), undefined, String(mutate))
+  }
+})
+
 test('different coverage, trial counts and evidence levels remain distinct', () => {
   const { results, protocols } = build(inputs())
   const imported = id => results.find(r => registry(r) && r.modelId === id)
