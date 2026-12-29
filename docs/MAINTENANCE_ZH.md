@@ -40,6 +40,8 @@ npm run preview
 
 另开终端运行 `npm run test:browser`，脚本自带临时只读 HTTP 服务，截图写入 `test-results/`。Windows 默认使用 Chrome。Linux 可用 `npx playwright install chromium`。设置 `$env:REPLAY='1'` 后测试真实外部回放。用 `SITE_TEST_URL` 指定带末尾斜杠的线上地址，避免把预览结果和线上结果混淆。测试使用的合成成绩只存在于内存或临时目录。
 
+Pages 在只读构建阶段还会运行 `npm run prerender`。它用 Chrome 直接打开本机生成的各榜单、模型、提交和新闻页，拒绝外部请求，检查渲染后将首屏写回静态 HTML。这样发布文件不会残留旧版排名。已安装 Chrome 的本地环境也可在构建后运行此命令。样本播放器依赖外部服务，排除在预渲染之外。
+
 ## 3. 增加论文成绩
 
 1. 在 `sources.json` 的 `sources` 增加文献键和 `label`、`paper`、`version`、`table`、`url`、`resultType`。参看 `spar` 的版本复核方式。所有对外链接使用 HTTPS。

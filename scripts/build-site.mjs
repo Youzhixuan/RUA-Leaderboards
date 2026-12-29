@@ -39,13 +39,13 @@ const asset = (re) => {
 }
 const app = asset(/^index-.*\.js$/)
 const chunk = asset(/^leaderboard-data-.*\.js$/)
-const data = existsSync('vendor/rua-data.json')
-  ? readJson('vendor/rua-data.json').data
-  : parseHomepage(read(source + '/assets/' + chunk))
+const release = parseHomepage(read(source + '/assets/' + chunk))
+const data = existsSync('vendor/rua-data.json') ? readJson('vendor/rua-data.json').data : release
 const index = data['../summary/index.json']
 assert(
-  !index.benches.some((b) => /libero[-_ ]?pro/i.test(b.id + ' ' + b.name)) &&
-    !existsSync(source + '/libero-pro'),
+  ![...index.benches, ...release['../summary/index.json'].benches].some((b) =>
+    /libero[-_ ]?pro/i.test(b.id + ' ' + b.name),
+  ) && !existsSync(source + '/libero-pro'),
   'Native LIBERO-PRO found in RUA. Reconcile before rebuilding.',
 )
 const pages = new Map()
@@ -155,7 +155,20 @@ cpSync(source, dest, {
 })
 for (const path of readdirSync(dest, { recursive: true })) {
   const file = join(dest, path)
-  if (path.endsWith('.html')) write(path, html(read(file)))
+  if (path.endsWith('.html')) {
+    let page = html(read(file))
+    // A new data chunk can precede review of a new frontend. Never flash old ranks.
+    if (data !== release && path !== '404.html') {
+      page = page
+        .replace(/<div id="root">[\s\S]*<\/div>\s*<\/body>/, '<div id="root"></div></body>')
+        .replace(
+          /\d+ agents ranked on LIBERO/g,
+          index.benches[0].models.length + ' agents ranked on LIBERO',
+        )
+        .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+    }
+    write(path, page)
+  }
   if (path.endsWith('.css') || path.endsWith('.js')) {
     if (path.endsWith(chunk)) continue
     let code = read(file).replaceAll('/assets/', base + 'assets/')

@@ -60,6 +60,7 @@ npm ci --ignore-scripts
 python -m pip install -r requirements-badges.txt
 npm test
 npm run build
+npm run prerender  # Optional locally. Pages uses Chrome to render static HTML.
 npm run preview
 ```
 

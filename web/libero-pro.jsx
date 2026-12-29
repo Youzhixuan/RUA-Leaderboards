@@ -230,6 +230,7 @@ export function createBoard({
             <div className="pro-help border-b border-line px-4 py-3 text-[12.5px] text-ink-2">
               Ranks restart for each protocol. A dash means the value was not reported or the result is
               unranked.
+              <span className="block sm:hidden">Swipe the table for perturbations and sources.</span>
             </div>
             {!rows.length && (
               <div className="px-6 py-10 text-ink-2">
@@ -309,6 +310,9 @@ export function createBoard({
                                   {r.name}
                                 </Link>
                                 {label(r) && <span className="text-[12px] text-ink-2">{label(r)}</span>}
+                                <span className="sm:hidden text-[12px] text-ink-3">
+                                  {[r.type, r.params].filter(Boolean).join(' · ')}
+                                </span>
                               </div>
                             </td>
                             <td>
@@ -366,6 +370,7 @@ export function createBoard({
         <h1 className="display mt-6 text-[40px] sm:text-[48px]">{model.name}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px] text-ink-2">
           <Chip>{model.type}</Chip>
+          {model.family && <Chip>{model.family}</Chip>}
           {model.interface && <Action kind={model.interface} />}
           {model.params && <Chip>{model.params} parameters</Chip>} {model.organization}
         </div>
