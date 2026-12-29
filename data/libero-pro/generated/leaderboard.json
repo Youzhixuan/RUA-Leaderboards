@@ -1,0 +1,969 @@
+{
+  "benchmark": "libero-pro",
+  "unit": "percent",
+  "website": "https://github.com/Zxy-MLlab/LIBERO-PRO",
+  "paper": "https://arxiv.org/abs/2510.03827",
+  "upstream": {
+    "sha": "c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427",
+    "syncedAt": "2026-12-29T07:06:27.304Z",
+    "url": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/benchmarks.ts"
+  },
+  "protocols": {
+    "macro-1510": {
+      "title": "Four perturbations · 1,510 episodes",
+      "verified": true,
+      "episodes": 1510,
+      "aggregation": "macro",
+      "splits": {
+        "language": 400,
+        "object": 370,
+        "swap": 380,
+        "task": 360
+      },
+      "excluded": [
+        "none",
+        "env"
+      ],
+      "description": "10 episodes per task. The four success rates have equal weight. Original and environment splits are excluded.",
+      "url": "https://arxiv.org/html/2612.22941v2#A6.T13"
+    },
+    "pear-8000": {
+      "title": "Four perturbations · 8,000 episodes",
+      "verified": true,
+      "episodes": 8000,
+      "aggregation": "macro",
+      "splits": {
+        "language": 2000,
+        "object": 2000,
+        "swap": 2000,
+        "task": 2000
+      },
+      "excluded": [
+        "none",
+        "env"
+      ],
+      "description": "PEAR reports 2,000 episodes per perturbation. The mean excludes unperturbed tasks and environment changes.",
+      "url": "https://arxiv.org/html/2611.18562v2#A3.T3"
+    },
+    "pear-suites": {
+      "title": "Four perturbations · suite averages",
+      "verified": true,
+      "aggregation": "macro",
+      "excluded": [
+        "none",
+        "env"
+      ],
+      "description": "PEAR averages the four suites from LIBERO-PRO v1 Tables 2–5 for each perturbation, then reports the mean across perturbations.",
+      "url": "https://arxiv.org/html/2611.18562v2#A3.T3"
+    },
+    "aspire-3000": {
+      "title": "Swap and Task · 3,000 episodes",
+      "verified": true,
+      "episodes": 3000,
+      "aggregation": "macro",
+      "excluded": [
+        "none",
+        "env",
+        "language",
+        "object",
+        "l10"
+      ],
+      "description": "Object, Goal and Spatial suites only. Six splits, 10 tasks per split and 50 held-out seeds per task. One program per task.",
+      "url": "https://arxiv.org/html/2607.00272v2#A2.T5"
+    },
+    "rats-600": {
+      "title": "Swap and Task · 600 episodes",
+      "verified": true,
+      "episodes": 600,
+      "aggregation": "macro",
+      "excluded": [
+        "none",
+        "env",
+        "language",
+        "object",
+        "l10"
+      ],
+      "description": "Object, Goal and Spatial suites only. Mean over six splits, 10 tasks per split and 10 initializations per task.",
+      "url": "https://arxiv.org/html/2606.19419v1#S4.T1"
+    },
+    "legacy-env": {
+      "title": "Four suites · 20 reported metrics",
+      "verified": false,
+      "description": "Includes environment scores. The registry does not specify the total's weights, episode count or treatment of original tasks. See model pages for the suite scores.",
+      "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard"
+    },
+    "legacy": {
+      "title": "Four suites · 16 reported metrics",
+      "verified": false,
+      "description": "No environment scores reported. The aggregation, number of trials and inclusion of original tasks are unclear. See model pages for the suite scores.",
+      "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard"
+    },
+    "unverified": {
+      "title": "Other reports",
+      "verified": false,
+      "description": "The source does not establish a comparable evaluation protocol. These entries have no rank."
+    }
+  },
+  "results": [
+    {
+      "id": "spar-9b",
+      "name": "SPAR-9B",
+      "family": "SPAR",
+      "organization": "Meituan Robotics",
+      "params": "9B",
+      "type": "RUA",
+      "interface": "json",
+      "ruaId": "spar-9b-rl-libero-fast",
+      "links": {
+        "code": "https://github.com/manyuan97/spar",
+        "paper": "https://arxiv.org/abs/2612.22941",
+        "project_page": "https://manyuan97.github.io/spar/"
+      },
+      "modelId": "spar-9b",
+      "checkpoint": "RL-LIBERO-Fast",
+      "mode": "Fast (0-CoT)",
+      "protocol": "macro-1510",
+      "average": 80.25,
+      "source": "spar",
+      "splits": {
+        "task": 80.2,
+        "swap": 62.9
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.F8",
+      "notes": "Figure 8b labels Fast Task and Swap. The shared Language peak has only one blue label. The linked Fast model card lists 79.15%, whereas Table 3 in both paper versions reports 80.25%. The card is not used for ranking.",
+      "checkpointUrl": "https://huggingface.co/manyuan97/SPAR-9B-RL-LIBERO-Fast",
+      "key": "[\"libero-pro\",\"spar-9b\",\"RL-LIBERO-Fast\",\"Fast (0-CoT)\",\"macro-1510\",null]",
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "spar-9b",
+      "name": "SPAR-9B",
+      "family": "SPAR",
+      "organization": "Meituan Robotics",
+      "params": "9B",
+      "type": "RUA",
+      "interface": "json",
+      "ruaId": "spar-9b-rl-libero-fast",
+      "links": {
+        "code": "https://github.com/manyuan97/spar",
+        "paper": "https://arxiv.org/abs/2612.22941",
+        "project_page": "https://manyuan97.github.io/spar/"
+      },
+      "modelId": "spar-9b",
+      "checkpoint": "RL-LIBERO-Think",
+      "mode": "Think",
+      "protocol": "macro-1510",
+      "average": 78.11,
+      "source": "spar",
+      "splits": {
+        "language": 96
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.F8",
+      "notes": "The blue 96% label in Figure 8b is attributed to Think. Unlabelled bars were not digitized.",
+      "checkpointUrl": "https://huggingface.co/manyuan97/SPAR-9B-RL-LIBERO-Think",
+      "key": "[\"libero-pro\",\"spar-9b\",\"RL-LIBERO-Think\",\"Think\",\"macro-1510\",null]",
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "spar-9b",
+      "name": "SPAR-9B",
+      "family": "SPAR",
+      "organization": "Meituan Robotics",
+      "params": "9B",
+      "type": "RUA",
+      "interface": "json",
+      "ruaId": "spar-9b-rl-libero-fast",
+      "links": {
+        "code": "https://github.com/manyuan97/spar",
+        "paper": "https://arxiv.org/abs/2612.22941",
+        "project_page": "https://manyuan97.github.io/spar/"
+      },
+      "modelId": "spar-9b",
+      "checkpoint": "Co-SFT",
+      "mode": "Fast (0-CoT)",
+      "protocol": "macro-1510",
+      "average": 68.86,
+      "source": "spar",
+      "checkpointUrl": "https://huggingface.co/manyuan97/SPAR-9B-CoSFT",
+      "key": "[\"libero-pro\",\"spar-9b\",\"Co-SFT\",\"Fast (0-CoT)\",\"macro-1510\",null]",
+      "splits": {},
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "spar-9b",
+      "name": "SPAR-9B",
+      "family": "SPAR",
+      "organization": "Meituan Robotics",
+      "params": "9B",
+      "type": "RUA",
+      "interface": "json",
+      "ruaId": "spar-9b-rl-libero-fast",
+      "links": {
+        "code": "https://github.com/manyuan97/spar",
+        "paper": "https://arxiv.org/abs/2612.22941",
+        "project_page": "https://manyuan97.github.io/spar/"
+      },
+      "modelId": "spar-9b",
+      "checkpoint": "Co-SFT",
+      "mode": "Think",
+      "protocol": "macro-1510",
+      "average": 73.95,
+      "source": "spar",
+      "checkpointUrl": "https://huggingface.co/manyuan97/SPAR-9B-CoSFT",
+      "key": "[\"libero-pro\",\"spar-9b\",\"Co-SFT\",\"Think\",\"macro-1510\",null]",
+      "splits": {},
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "starvla-fast",
+      "name": "StarVLA-FAST",
+      "family": "StarVLA",
+      "params": "3B",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2604.05014",
+        "code": "https://github.com/starVLA/starVLA"
+      },
+      "modelId": "starvla-fast",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 44.34,
+      "source": "spar",
+      "actionHead": "FAST Action",
+      "key": "[\"libero-pro\",\"starvla-fast\",null,null,\"macro-1510\",null]",
+      "splits": {},
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "starvla-groot",
+      "name": "StarVLA-GR00T",
+      "family": "StarVLA",
+      "params": "3B+DiT",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2604.05014",
+        "code": "https://github.com/starVLA/starVLA"
+      },
+      "modelId": "starvla-groot",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 43.96,
+      "source": "spar",
+      "actionHead": "Flow DiT-B",
+      "splits": {
+        "swap": 0
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.SS2",
+      "key": "[\"libero-pro\",\"starvla-groot\",null,null,\"macro-1510\",null]",
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "abot-m0",
+      "name": "ABot-M0",
+      "params": "4B+DiT",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2602.11236",
+        "code": "https://github.com/amap-cvlab/ABot-Manipulation"
+      },
+      "modelId": "abot-m0",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 49.73,
+      "source": "spar",
+      "actionHead": "DiT Manifold",
+      "splits": {
+        "swap": 2.1
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.SS2",
+      "key": "[\"libero-pro\",\"abot-m0\",null,null,\"macro-1510\",null]",
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "starvla-oft",
+      "name": "StarVLA-OFT",
+      "family": "StarVLA",
+      "params": "4B",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2604.05014",
+        "code": "https://github.com/starVLA/starVLA"
+      },
+      "modelId": "starvla-oft",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 50.29,
+      "source": "spar",
+      "actionHead": "Parallel MLP/L1",
+      "splits": {
+        "swap": 0
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.SS2",
+      "key": "[\"libero-pro\",\"starvla-oft\",null,null,\"macro-1510\",null]",
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-robotics-0",
+      "name": "Xiaomi-Robotics-0",
+      "params": "4.7B",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2602.12684",
+        "code": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-0",
+        "project_page": "https://xiaomi-robotics-0.github.io/"
+      },
+      "modelId": "xiaomi-robotics-0",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 49.67,
+      "source": "spar",
+      "actionHead": "16L Flow DiT",
+      "splits": {
+        "swap": 1.6
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.SS2",
+      "key": "[\"libero-pro\",\"xiaomi-robotics-0\",null,null,\"macro-1510\",null]",
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-9b",
+      "name": "Qwen3.5-9B",
+      "family": "Qwen",
+      "params": "9B",
+      "type": "RUA",
+      "links": {
+        "project_page": "https://qwen.ai/blog?id=qwen3.5"
+      },
+      "modelId": "qwen3.5-9b",
+      "checkpoint": "Base",
+      "mode": "Fast (0-CoT)",
+      "protocol": "macro-1510",
+      "average": 0,
+      "source": "spar",
+      "key": "[\"libero-pro\",\"qwen3.5-9b\",\"Base\",\"Fast (0-CoT)\",\"macro-1510\",null]",
+      "splits": {},
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8-27b",
+      "name": "Qwen3.8-27B",
+      "family": "Qwen",
+      "params": "27B",
+      "type": "RUA",
+      "links": {
+        "project_page": "https://qwen.ai/blog?id=qwen3.8"
+      },
+      "modelId": "qwen3.8-27b",
+      "checkpoint": "Base",
+      "mode": "xhigh (CoT)",
+      "protocol": "macro-1510",
+      "average": 1.89,
+      "source": "spar",
+      "key": "[\"libero-pro\",\"qwen3.8-27b\",\"Base\",\"xhigh (CoT)\",\"macro-1510\",null]",
+      "splits": {},
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "pear-27b",
+      "name": "PEAR-27B",
+      "family": "PEAR",
+      "params": "27B",
+      "type": "RUA",
+      "interface": "json",
+      "ruaId": "pear-27b",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.18562",
+        "project_page": "https://mit-han-lab.github.io/pear-blog/",
+        "code": "https://github.com/mit-han-lab/pear"
+      },
+      "modelId": "pear-27b",
+      "checkpoint": "LIBERO only",
+      "mode": "low",
+      "protocol": "macro-1510",
+      "average": 18.55,
+      "source": "spar",
+      "notes": "SPAR Table 3 reports low reasoning effort (0.86k tokens) on the LIBERO checkpoint.",
+      "key": "[\"libero-pro\",\"pear-27b\",\"LIBERO only\",\"low\",\"macro-1510\",null]",
+      "splits": {},
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "pear-27b",
+      "name": "PEAR-27B",
+      "family": "PEAR",
+      "params": "27B",
+      "type": "RUA",
+      "interface": "json",
+      "ruaId": "pear-27b",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.18562",
+        "project_page": "https://mit-han-lab.github.io/pear-blog/",
+        "code": "https://github.com/mit-han-lab/pear"
+      },
+      "modelId": "pear-27b",
+      "checkpoint": "LIBERO only",
+      "mode": "xhigh",
+      "protocol": "pear-8000",
+      "average": 62.1,
+      "source": "pear",
+      "splits": {
+        "language": 73.3,
+        "object": 60.2,
+        "swap": 57.5,
+        "task": 57.4
+      },
+      "notes": "SPAR Table 3 also lists this value. The more specific PEAR Appendix C protocol is shown separately from SPAR’s 1,510 episodes. The two sources do not establish that the runs are identical.",
+      "alsoListed": "spar",
+      "key": "[\"libero-pro\",\"pear-27b\",\"LIBERO only\",\"xhigh\",\"pear-8000\",null]",
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2611.18562",
+          "version": "v2",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2611.18562v2#A3.T3",
+          "resultType": "Paper Reported"
+        },
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "pi0.5",
+      "name": "Pi0.5",
+      "organization": "Physical Intelligence",
+      "params": "3B+Exp.",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2504.16054",
+        "code": "https://github.com/Shiduo-zh/openpi"
+      },
+      "modelId": "pi0.5",
+      "checkpoint": "LIBERO SFT",
+      "mode": null,
+      "protocol": "pear-suites",
+      "average": 53.3,
+      "source": "pear",
+      "splits": {
+        "language": 95.8,
+        "object": 96,
+        "swap": 20.8,
+        "task": 0.75
+      },
+      "notes": "SPAR Table 3 also lists this value. The more specific PEAR Appendix C protocol is shown separately from SPAR’s 1,510 episodes. The two sources do not establish that the runs are identical.",
+      "alsoListed": "spar",
+      "key": "[\"libero-pro\",\"pi0.5\",\"LIBERO SFT\",null,\"pear-suites\",null]",
+      "details": {},
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2611.18562",
+          "version": "v2",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2611.18562v2#A3.T3",
+          "resultType": "Paper Reported"
+        },
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2612.22941",
+          "version": "v1",
+          "table": "Table 3",
+          "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+          "verifiedVersion": "v2",
+          "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+          "resultType": "Paper Reported"
+        }
+      ]
+    },
+    {
+      "id": "pi0.5",
+      "name": "Pi0.5",
+      "organization": "Physical Intelligence",
+      "params": "3B",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2504.16054",
+        "code": "https://github.com/Shiduo-zh/openpi"
+      },
+      "modelId": "pi0.5",
+      "protocol": "legacy-env",
+      "checkpoint": "Single official checkpoint",
+      "average": 53,
+      "splits": {},
+      "details": {
+        "goal_obj": 97,
+        "goal_pos": 38,
+        "goal_sem": 97,
+        "goal_task": 0,
+        "goal_env": 46,
+        "spatial_obj": 97,
+        "spatial_pos": 20,
+        "spatial_sem": 97,
+        "spatial_task": 1,
+        "spatial_env": 46,
+        "l10_obj": 92,
+        "l10_pos": 8,
+        "l10_sem": 93,
+        "l10_task": 1,
+        "l10_env": 46,
+        "obj_obj": 98,
+        "obj_pos": 17,
+        "obj_sem": 96,
+        "obj_task": 1,
+        "obj_env": 73
+      },
+      "key": "[\"libero-pro\",\"pi0.5\",\"Single official checkpoint\",null,\"legacy-env\",null]",
+      "sources": [
+        {
+          "label": "LIBERO-PRO",
+          "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard",
+          "resultType": "Benchmark Reported"
+        },
+        {
+          "label": "VLA Leaderboard",
+          "url": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/benchmarks.ts",
+          "resultType": "Registry Reported"
+        }
+      ]
+    },
+    {
+      "id": "openvla",
+      "name": "OpenVLA",
+      "organization": "OpenVLA Team",
+      "params": "7B",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2406.09246",
+        "code": "https://github.com/openvla/openvla"
+      },
+      "modelId": "openvla",
+      "protocol": "legacy-env",
+      "checkpoint": "Four official suite checkpoints",
+      "average": 52,
+      "splits": {},
+      "details": {
+        "goal_obj": 96,
+        "goal_pos": 0,
+        "goal_sem": 98,
+        "goal_task": 0,
+        "goal_env": 98,
+        "spatial_obj": 97,
+        "spatial_pos": 0,
+        "spatial_sem": 97,
+        "spatial_task": 0,
+        "spatial_env": 89,
+        "l10_obj": 81,
+        "l10_pos": 0,
+        "l10_sem": 96,
+        "l10_task": 0,
+        "l10_env": 85,
+        "obj_obj": 98,
+        "obj_pos": 0,
+        "obj_sem": 98,
+        "obj_task": 0,
+        "obj_env": 0
+      },
+      "key": "[\"libero-pro\",\"openvla\",\"Four official suite checkpoints\",null,\"legacy-env\",null]",
+      "sources": [
+        {
+          "label": "LIBERO-PRO",
+          "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard",
+          "resultType": "Benchmark Reported"
+        },
+        {
+          "label": "VLA Leaderboard",
+          "url": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/benchmarks.ts",
+          "resultType": "Registry Reported"
+        }
+      ]
+    },
+    {
+      "id": "x-vla",
+      "name": "x-VLA",
+      "organization": "Institute for AI Industry Research (AIR), Tsinghua University, Shanghai AI Lab, Peking University",
+      "params": "0.9B",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2510.10274",
+        "code": "https://github.com/2toinf/X-VLA"
+      },
+      "modelId": "x-vla",
+      "protocol": "legacy",
+      "average": 46,
+      "splits": {},
+      "details": {
+        "goal_obj": 68,
+        "goal_pos": 1,
+        "goal_sem": 98,
+        "goal_task": 9,
+        "spatial_obj": 97,
+        "spatial_pos": 0,
+        "spatial_sem": 96,
+        "spatial_task": 0,
+        "l10_obj": 62,
+        "l10_pos": 0,
+        "l10_sem": 95,
+        "l10_task": 10,
+        "obj_obj": 89,
+        "obj_pos": 2,
+        "obj_sem": 98,
+        "obj_task": 8
+      },
+      "key": "[\"libero-pro\",\"x-vla\",null,null,\"legacy\",null]",
+      "sources": [
+        {
+          "label": "LIBERO-PRO",
+          "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard",
+          "resultType": "Benchmark Reported"
+        },
+        {
+          "label": "VLA Leaderboard",
+          "url": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/benchmarks.ts",
+          "resultType": "Registry Reported"
+        }
+      ]
+    },
+    {
+      "id": "pi0",
+      "name": "Pi0",
+      "organization": "Physical Intelligence",
+      "params": "3B",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2410.24164",
+        "code": "https://github.com/Shiduo-zh/openpi"
+      },
+      "modelId": "pi0",
+      "protocol": "legacy-env",
+      "checkpoint": "Single official checkpoint",
+      "average": 44,
+      "splits": {},
+      "details": {
+        "goal_obj": 94,
+        "goal_pos": 0,
+        "goal_sem": 93,
+        "goal_task": 0,
+        "goal_env": 39,
+        "spatial_obj": 95,
+        "spatial_pos": 0,
+        "spatial_sem": 97,
+        "spatial_task": 0,
+        "spatial_env": 60,
+        "l10_obj": 79,
+        "l10_pos": 0,
+        "l10_sem": 82,
+        "l10_task": 0,
+        "l10_env": 27,
+        "obj_obj": 94,
+        "obj_pos": 0,
+        "obj_sem": 90,
+        "obj_task": 0,
+        "obj_env": 29
+      },
+      "key": "[\"libero-pro\",\"pi0\",\"Single official checkpoint\",null,\"legacy-env\",null]",
+      "sources": [
+        {
+          "label": "LIBERO-PRO",
+          "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard",
+          "resultType": "Benchmark Reported"
+        },
+        {
+          "label": "VLA Leaderboard",
+          "url": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/benchmarks.ts",
+          "resultType": "Registry Reported"
+        }
+      ]
+    },
+    {
+      "id": "molmoact",
+      "name": "Molmoact",
+      "organization": "AI2",
+      "params": "7B",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2508.07917",
+        "code": "https://github.com/allenai/molmoact"
+      },
+      "modelId": "molmoact",
+      "protocol": "legacy",
+      "average": 41,
+      "splits": {},
+      "details": {
+        "goal_obj": 68,
+        "goal_pos": 0,
+        "goal_sem": 85,
+        "goal_task": 0,
+        "spatial_obj": 90,
+        "spatial_pos": 0,
+        "spatial_sem": 88,
+        "spatial_task": 0,
+        "l10_obj": 54,
+        "l10_pos": 0,
+        "l10_sem": 74,
+        "l10_task": 6,
+        "obj_obj": 92,
+        "obj_pos": 6,
+        "obj_sem": 96,
+        "obj_task": 0
+      },
+      "key": "[\"libero-pro\",\"molmoact\",null,null,\"legacy\",null]",
+      "sources": [
+        {
+          "label": "LIBERO-PRO",
+          "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard",
+          "resultType": "Benchmark Reported"
+        },
+        {
+          "label": "VLA Leaderboard",
+          "url": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/benchmarks.ts",
+          "resultType": "Registry Reported"
+        }
+      ]
+    },
+    {
+      "id": "aspire",
+      "name": "ASPIRE",
+      "organization": "NVIDIA, UMich, UIUC, UC Berkeley, CMU",
+      "type": "RUA",
+      "interface": "code",
+      "links": {
+        "paper": "https://arxiv.org/abs/2607.00272",
+        "code": "https://github.com/NVlabs/ASPIRE",
+        "project_page": "https://research.nvidia.com/labs/gear/aspire/"
+      },
+      "modelId": "aspire",
+      "protocol": "aspire-3000",
+      "mode": "Opus 4.6 in Claude Code",
+      "average": 72,
+      "splits": {
+        "swap": 77,
+        "task": 67
+      },
+      "details": {
+        "obj_pos": 98,
+        "obj_task": 95,
+        "goal_pos": 81,
+        "goal_task": 45,
+        "spatial_pos": 51,
+        "spatial_task": 60
+      },
+      "notes": "Source: https://arxiv.org/html/2607.00272. Overall All macro-average across LIBERO-Pro object/goal/spatial suites and Pos/Task perturbations on 50 held-out seeds per suite (Pos: 0.77, Task: 0.67). This protocol is not directly comparable to rows using the legacy LIBERO-PRO detail columns.",
+      "key": "[\"libero-pro\",\"aspire\",null,\"Opus 4.6 in Claude Code\",\"aspire-3000\",null]",
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2607.00272",
+          "version": "v2",
+          "table": "Table 5",
+          "url": "https://arxiv.org/html/2607.00272v2#A2.T5",
+          "resultType": "Paper Reported"
+        },
+        {
+          "label": "VLA Leaderboard",
+          "url": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/benchmarks.ts",
+          "resultType": "Registry Reported"
+        }
+      ]
+    },
+    {
+      "id": "rats",
+      "name": "RATs",
+      "organization": "UC Berkeley / Impossible Research",
+      "type": "RUA",
+      "interface": "code",
+      "links": {
+        "paper": "https://arxiv.org/abs/2606.19419",
+        "code": "https://github.com/Playful-RATs/rats",
+        "project_page": "https://Playful-RATs.github.io"
+      },
+      "modelId": "rats",
+      "protocol": "rats-600",
+      "mode": "In-domain",
+      "average": 43.8,
+      "splits": {},
+      "details": {
+        "obj_pos": 61,
+        "obj_task": 63,
+        "goal_pos": 43,
+        "goal_task": 36,
+        "spatial_pos": 29,
+        "spatial_task": 31
+      },
+      "notes": "Primary source: https://arxiv.org/html/2606.19419v1, Table 1 and Sections 4.2–4.3; official project page: https://Playful-RATs.github.io; official repository: https://github.com/Playful-RATs/rats; benchmark definition: https://github.com/Zxy-MLlab/LIBERO-PRO. RATs reports LIBERO-PRO success rates (%) of Object Pos 61, Object Task 63, Goal Pos 43, Goal Task 36, Spatial Pos 29, and Spatial Task 31, with a six-split average of 43.8. The paper evaluates 10 tasks per split with 10 trials per task (600 reported rollouts); percentages are stored as fractions to match this registry. This row covers the six Pos/Task splits reported in the paper and is not directly comparable to legacy rows that include the full 20-column LIBERO-PRO schema or use different test-time systems.",
+      "key": "[\"libero-pro\",\"rats\",null,\"In-domain\",\"rats-600\",null]",
+      "sources": [
+        {
+          "label": "Original Paper",
+          "paper": "https://arxiv.org/abs/2606.19419",
+          "version": "v1",
+          "table": "Table 1",
+          "url": "https://arxiv.org/html/2606.19419v1#S4.T1",
+          "resultType": "Paper Reported"
+        },
+        {
+          "label": "VLA Leaderboard",
+          "url": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/benchmarks.ts",
+          "resultType": "Registry Reported"
+        }
+      ]
+    }
+  ]
+}

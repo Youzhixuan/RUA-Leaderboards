@@ -1,0 +1,4 @@
+vendor/homepage/** -text linguist-vendored
+vendor/homepage.sha text eol=lf
+vendor/rua-data.json text eol=lf
+data/libero-pro/** text eol=lf

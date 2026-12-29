@@ -1,0 +1,145 @@
+name: Sync upstreams
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # UTC, 08:00 in Beijing
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Upstream data to refresh
+        type: choice
+        options: [both, rua, vla]
+        default: both
+
+permissions: {}
+concurrency:
+  group: sync-upstreams
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.stage.outputs.changed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Merge in isolation, validate, test and build
+        id: stage
+        env:
+          SOURCE: ${{ inputs.source || 'both' }}
+        run: |
+          npm ci --ignore-scripts
+          python -m pip install -r requirements-badges.txt
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python scripts/sync-upstreams.py "$SOURCE" --bundles "$RUNNER_TEMP/staged"
+          if compgen -G "$RUNNER_TEMP/staged/*.bundle" > /dev/null; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.stage.outputs.changed == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: staged
+          path: ${{ runner.temp }}/staged/*.bundle
+          if-no-files-found: error
+          retention-days: 1
+      - if: failure()
+        run: |
+          echo '::error::Existing data and deployment preserved. Check the diff in the logs and follow docs/SYNC_ZH.md.'
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      updated: ${{ steps.push.outputs.updated }}
+    steps:
+      # Only trusted scripts at the triggering commit are ever checked out here.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: staged
+          path: ${{ runner.temp }}/staged
+      - name: Verify bundle boundaries and fast-forward or open a fork-local PR
+        id: push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          for kind in data homepage; do
+            bundle="$RUNNER_TEMP/staged/$kind.bundle"
+            if [[ ! -f "$bundle" ]]; then continue; fi
+            ref=HEAD
+            if [[ "$kind" == homepage ]]; then ref=refs/heads/homepage-review; fi
+            git -c fetch.fsckObjects=true fetch --no-tags "$bundle" "$ref"
+            python3 scripts/sync-upstreams.py --verify "$kind"
+            tip=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
+            if [[ "$kind" == data ]]; then
+              current=$(git ls-remote origin "refs/heads/$DEFAULT" | cut -f1)
+              if [[ "$current" != "$GITHUB_SHA" ]]; then
+                echo '::error::Default branch moved. Rerun synchronization from the new head.'
+                exit 1
+              fi
+              if git push origin "$tip:refs/heads/$DEFAULT"; then
+                echo 'updated=true' >> "$GITHUB_OUTPUT"
+                continue
+              fi
+              echo '::warning::Direct push refused. Trying a pull request on this fork.'
+            fi
+            # Keep at most one proposal per kind open, including on daily retries.
+            branch="sync/$kind-${GITHUB_SHA:0:12}"
+            existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$DEFAULT" --state open \
+              --limit 100 --json headRefName,url --jq ".[] | select(.headRefName | startswith(\"sync/$kind-\")) | .url")
+            if [[ -n "$existing" ]]; then
+              echo "::warning::Pending $kind review. Rerun after resolving $existing"
+              continue
+            fi
+            if ! git push origin "$tip:refs/heads/$branch"; then
+              echo "::error::Cannot push $branch. Check token rights or an existing branch. See docs/SYNC_ZH.md."
+              exit 1
+            fi
+            gh pr create --repo "$GITHUB_REPOSITORY" --base "$DEFAULT" --head "$branch" \
+              --title "Review upstream $kind update" \
+              --body "Review changes before merging. For homepage, inspect the compiled site, routes, and vendor/rua-data.json alignment. Follow docs/SYNC_ZH.md. Checks: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || {
+                echo "::error::Branch created. Enable Actions PR creation or open $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/new/$branch"
+                exit 1
+              }
+          done
+
+  deploy:
+    needs: publish
+    if: always() && needs.publish.outputs.updated == 'true'
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # A push with GITHUB_TOKEN does not trigger a push workflow. Dispatch explicitly.
+      - name: Request a fresh Pages build on the default branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$DEFAULT"

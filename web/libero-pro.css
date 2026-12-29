@@ -1,0 +1,251 @@
+/* The five benchmark cards share the original grid and its mobile breakpoints. */
+@media (min-width: 1024px) {
+  nav[aria-label='Benchmarks']:has(a[href*='/libero-pro/']) > a {
+    gap: 10px;
+    padding: 15px 10px;
+  }
+  nav[aria-label='Benchmarks']:has(a[href*='/libero-pro/']) img {
+    width: clamp(50px, 5vw, 72px);
+    height: auto;
+    aspect-ratio: 1.48;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1260px) {
+  nav[aria-label='Benchmarks']:has(a[href*='/libero-pro/']) > a {
+    padding-inline: 8px;
+    gap: 7px;
+  }
+}
+.pro-hero {
+  align-items: center;
+}
+.pro-scene {
+  width: 100%;
+  height: 314px;
+  object-fit: contain;
+  mask-image: linear-gradient(black 85%, transparent);
+}
+.pro-hero p {
+  max-width: 560px;
+}
+.pro-select {
+  max-width: 100%;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: var(--color-card);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 24px;
+}
+.pro-link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 3px;
+}
+.pro-link:hover {
+  text-decoration-color: currentColor;
+  color: var(--color-ink);
+}
+.pro-help {
+  background: #fcfcfd;
+}
+.pro-group + .pro-group {
+  border-top: 1px solid var(--color-line-strong);
+}
+.pro-group h2 {
+  letter-spacing: -0.01em;
+}
+.pro-table {
+  min-width: 970px;
+  font-variant-numeric: tabular-nums;
+}
+.pro-table th,
+.pro-table td {
+  padding: 12px 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+.pro-table th {
+  font-weight: 400;
+  color: var(--color-ink-3);
+}
+.pro-table th[aria-sort]:not([aria-sort='none']) {
+  color: var(--color-ink);
+}
+.pro-up {
+  transform: rotate(180deg);
+}
+.pro-table :is(th, td):first-child {
+  width: 46px;
+  padding-left: 16px;
+  color: var(--color-ink-3);
+}
+.pro-table :is(th, td):nth-child(-n + 4) {
+  text-align: left;
+}
+.pro-table :is(th, td):nth-child(2) {
+  width: 32%;
+  white-space: normal;
+}
+.pro-table :is(th, td):nth-child(3) {
+  width: 76px;
+}
+.pro-table :is(th, td):nth-child(4) {
+  width: 95px;
+}
+.pro-table :is(th, td):last-child {
+  padding-right: 18px;
+  width: 170px;
+}
+.pro-table td:nth-child(n + 6),
+.pro-table td:nth-child(4) {
+  color: var(--color-ink-2);
+}
+.pro-table td:nth-child(n + 5) {
+  width: 9%;
+}
+.pro-detail {
+  font-size: 14px;
+  color: var(--color-ink-2);
+  overflow-wrap: anywhere;
+  padding-block: 22px;
+}
+.pro-detail h2,
+.pro-detail dd {
+  color: var(--color-ink);
+}
+.pro-detail table :is(td, th) {
+  text-align: right;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+.pro-detail table :is(td, th):first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.theme-switch {
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-card);
+  border-radius: 100%;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+}
+.theme-switch:hover {
+  background: var(--color-soft);
+}
+@media (max-width: 1023px) {
+  .pro-scene {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  footer.frame {
+    overflow-x: clip;
+  }
+  .pro-hero h1 {
+    font-size: clamp(24px, 7.7vw, 40px);
+  }
+  .pro-select {
+    width: 100%;
+    min-width: 0;
+  }
+  .pro-table :is(th, td):is(:nth-child(3), :nth-child(4)) {
+    display: none;
+  }
+  .pro-table :is(th, td):first-child {
+    width: 28px;
+    padding-left: 8px;
+  }
+  .pro-table :is(th, td):nth-child(2) {
+    width: 164px;
+    max-width: 164px;
+  }
+  .pro-table :is(th, td):nth-child(5) {
+    width: 84px;
+  }
+  .pro-hero {
+    padding-bottom: 18px;
+  }
+  .pro-hero a {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .pro-table {
+    table-layout: fixed;
+    min-width: 729px;
+  }
+  .pro-table th:first-child {
+    width: 30px;
+  }
+  .pro-table th:nth-child(2) {
+    width: clamp(130px, 43vw, 164px);
+  }
+  .pro-table th:nth-child(5) {
+    width: 84px;
+  }
+  .pro-table th:nth-child(n + 6) {
+    width: 76px;
+  }
+  .pro-table th:last-child {
+    width: 145px;
+  }
+  .pro-table td:nth-child(2) > div {
+    gap: 3px;
+  }
+  .pro-table td:nth-child(2) a {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .pro-table :is(th, td) {
+    padding-inline: 6px;
+  }
+  header > div {
+    padding-inline: 12px !important;
+  }
+}
+@media (max-width: 435px) {
+  header a[href$='/'] > span > span {
+    display: none;
+  }
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-page: #0d1117;
+  --color-card: #151b23;
+  --color-soft: #232a34;
+  --color-line: #2d333b;
+  --color-line-strong: #3d444d;
+  --color-ink: #f0f6fc;
+  --color-ink-2: #bac2cc;
+  --color-ink-3: #989faa;
+}
+html[data-theme='dark']
+  :is(.pro-help, nav[aria-label='Benchmarks'] > [class*='f7f7f8'], [class*='bg-[#fcfcfd]']) {
+  background: var(--color-soft);
+}
+html[data-theme='dark'] [class*='bg-[linear-gradient(160deg'] {
+  background: var(--color-soft);
+}
+html[data-theme='dark'] tr:hover {
+  background: var(--color-soft);
+}
+html[data-theme='dark'] .bg-ink.text-white {
+  background: #323944;
+  color: #fff;
+}
+html[data-theme='dark'] .bg-ink.text-white:hover {
+  background: #414c5d;
+}
+html[data-theme='dark'] [class*='bg-[#fff4dc]'] {
+  color: #8a5a00;
+}
+
+@media (min-width: 1280px) {
+  nav[aria-label='Benchmarks']:has(a[href*='/libero-pro/']) {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1.1fr;
+  }
+  nav[aria-label='Benchmarks']:has(a[href*='/libero-pro/']) a > span > span:first-child > span {
+    font-size: 17px;
+  }
+}

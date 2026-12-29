@@ -1,0 +1,291 @@
+{
+  "sha": "c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427",
+  "syncedAt": "2026-12-29T07:06:27.304Z",
+  "benchmarkUrl": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/benchmarks.ts",
+  "modelsUrl": "https://github.com/k1000dai/vlaleaderboard/blob/c5b3dde8ae3d20e0b805a47dd7ccb6b542acd427/src/data/models.ts",
+  "unit": "fraction",
+  "models": {
+    "pi0.5": {
+      "id": "pi0.5",
+      "name": "Pi0.5",
+      "organization": "Physical Intelligence",
+      "paper": {
+        "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+        "authors": [
+          "Physical Intelligence Team"
+        ],
+        "year": 2025,
+        "arxivId": "2504.16054"
+      },
+      "githubUrl": "https://github.com/Shiduo-zh/openpi",
+      "isOpenSource": true,
+      "dateAdded": "2025-04-01",
+      "modelSize": "3b"
+    },
+    "openvla": {
+      "id": "openvla",
+      "name": "OpenVLA",
+      "organization": "OpenVLA Team",
+      "paper": {
+        "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+        "authors": [
+          "Moo Jin Kim and Karl Pertsch and Siddharth Karamcheti and Ted Xiao and Ashwin Balakrishna and Suraj Nair and Rafael Rafailov and Ethan Foster and Grace Lam and Pannag Sanketi and Quan Vuong and Thomas Kollar and Benjamin Burchfiel and Russ Tedrake and Dorsa Sadigh and Sergey Levine and Percy Liang and Chelsea Finn"
+        ],
+        "year": 2024,
+        "arxivId": "2406.09246"
+      },
+      "githubUrl": "https://github.com/openvla/openvla",
+      "isOpenSource": true,
+      "dateAdded": "2024-06-01",
+      "modelSize": "7b"
+    },
+    "x-vla": {
+      "id": "x-vla",
+      "name": "x-VLA",
+      "organization": "Institute for AI Industry Research (AIR), Tsinghua University, Shanghai AI Lab, Peking University",
+      "paper": {
+        "title": "X-VLA: Soft-Prompted Transformer as a Scalable Cross-Embodiment Vision-Language-Action Model",
+        "authors": [
+          "Jinliang Zheng and Jianxiong Li and Zhihao Wang and Dongxiu Liu and Xirui Kang and Yuchun Feng and Yinan Zheng and Jiayin Zou and Yilun Chen and Jia Zeng and Ya-Qin Zhang and Jiangmiao Pang and Jingjing Liu and Tai Wang and Xianyuan Zhan"
+        ],
+        "year": 2025,
+        "arxivId": "2510.10274"
+      },
+      "githubUrl": "https://github.com/2toinf/X-VLA",
+      "isOpenSource": true,
+      "dateAdded": "2025-10-01",
+      "modelSize": "0.9b"
+    },
+    "pi0": {
+      "id": "pi0",
+      "name": "Pi0",
+      "organization": "Physical Intelligence",
+      "paper": {
+        "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+        "authors": [
+          "Physical Intelligence Team"
+        ],
+        "year": 2024,
+        "arxivId": "2410.24164"
+      },
+      "githubUrl": "https://github.com/Shiduo-zh/openpi",
+      "isOpenSource": true,
+      "dateAdded": "2024-10-01",
+      "modelSize": "3b"
+    },
+    "molmoact": {
+      "id": "molmoact",
+      "name": "Molmoact",
+      "organization": "AI2",
+      "paper": {
+        "title": "MolmoAct: Action Reasoning Models that can Reason in Space",
+        "authors": [
+          "AI2 Team"
+        ],
+        "year": 2025,
+        "arxivId": "2508.07917"
+      },
+      "githubUrl": "https://github.com/allenai/molmoact",
+      "isOpenSource": true,
+      "dateAdded": "2025-08-01",
+      "modelSize": "7b"
+    },
+    "aspire": {
+      "id": "aspire",
+      "name": "ASPIRE",
+      "organization": "NVIDIA, UMich, UIUC, UC Berkeley, CMU",
+      "paper": {
+        "title": "ASPIRE: Agentic /Skills Discovery for Robotics",
+        "authors": [
+          "Runyu Lu",
+          "Yubo Wu",
+          "Ethan Kou",
+          "Letian Fu",
+          "et al."
+        ],
+        "year": 2026,
+        "arxivId": "2607.00272"
+      },
+      "websiteUrl": "https://research.nvidia.com/labs/gear/aspire/",
+      "dateAdded": "2026-08-24"
+    },
+    "rats": {
+      "id": "rats",
+      "name": "RATs",
+      "organization": "UC Berkeley / Impossible Research",
+      "paper": {
+        "title": "Playful Agentic Robot Learning",
+        "authors": [
+          "Junyi Zhang",
+          "Jiaxin Ge",
+          "Hanjun Yoo",
+          "Letian Fu",
+          "Zihan Yang",
+          "Yaowei Liu",
+          "Raj Saravanan",
+          "Shaofeng Yin",
+          "Justin Yu",
+          "Dantong Niu",
+          "Zirui Wang",
+          "Roei Herzig",
+          "Ken Goldberg",
+          "Yutong Bai",
+          "David M. Chan",
+          "Ion Stoica",
+          "Angjoo Kanazawa",
+          "Jiahui Lei",
+          "Haiwen Feng",
+          "Trevor Darrell"
+        ],
+        "year": 2026,
+        "arxivId": "2606.19419"
+      },
+      "githubUrl": "https://github.com/Playful-RATs/rats",
+      "websiteUrl": "https://Playful-RATs.github.io",
+      "isOpenSource": true,
+      "dateAdded": "2026-09-17"
+    }
+  },
+  "scores": [
+    {
+      "modelId": "pi0.5",
+      "score": 0.53,
+      "details": {
+        "goal_obj": 0.97,
+        "goal_pos": 0.38,
+        "goal_sem": 0.97,
+        "goal_task": 0,
+        "goal_env": 0.46,
+        "spatial_obj": 0.97,
+        "spatial_pos": 0.2,
+        "spatial_sem": 0.97,
+        "spatial_task": 0.01,
+        "spatial_env": 0.46,
+        "l10_obj": 0.92,
+        "l10_pos": 0.08,
+        "l10_sem": 0.93,
+        "l10_task": 0.01,
+        "l10_env": 0.46,
+        "obj_obj": 0.98,
+        "obj_pos": 0.17,
+        "obj_sem": 0.96,
+        "obj_task": 0.01,
+        "obj_env": 0.73
+      }
+    },
+    {
+      "modelId": "openvla",
+      "score": 0.52,
+      "details": {
+        "goal_obj": 0.96,
+        "goal_pos": 0,
+        "goal_sem": 0.98,
+        "goal_task": 0,
+        "goal_env": 0.98,
+        "spatial_obj": 0.97,
+        "spatial_pos": 0,
+        "spatial_sem": 0.97,
+        "spatial_task": 0,
+        "spatial_env": 0.89,
+        "l10_obj": 0.81,
+        "l10_pos": 0,
+        "l10_sem": 0.96,
+        "l10_task": 0,
+        "l10_env": 0.85,
+        "obj_obj": 0.98,
+        "obj_pos": 0,
+        "obj_sem": 0.98,
+        "obj_task": 0,
+        "obj_env": 0
+      }
+    },
+    {
+      "modelId": "x-vla",
+      "score": 0.46,
+      "details": {
+        "goal_obj": 0.68,
+        "goal_pos": 0.01,
+        "goal_sem": 0.98,
+        "goal_task": 0.09,
+        "spatial_obj": 0.97,
+        "spatial_pos": 0,
+        "spatial_sem": 0.96,
+        "spatial_task": 0,
+        "l10_obj": 0.62,
+        "l10_pos": 0,
+        "l10_sem": 0.95,
+        "l10_task": 0.1,
+        "obj_obj": 0.89,
+        "obj_pos": 0.02,
+        "obj_sem": 0.98,
+        "obj_task": 0.08
+      }
+    },
+    {
+      "modelId": "pi0",
+      "score": 0.44,
+      "details": {
+        "goal_obj": 0.94,
+        "goal_pos": 0,
+        "goal_sem": 0.93,
+        "goal_task": 0,
+        "goal_env": 0.39,
+        "spatial_obj": 0.95,
+        "spatial_pos": 0,
+        "spatial_sem": 0.97,
+        "spatial_task": 0,
+        "spatial_env": 0.6,
+        "l10_obj": 0.79,
+        "l10_pos": 0,
+        "l10_sem": 0.82,
+        "l10_task": 0,
+        "l10_env": 0.27,
+        "obj_obj": 0.94,
+        "obj_pos": 0,
+        "obj_sem": 0.9,
+        "obj_task": 0,
+        "obj_env": 0.29
+      }
+    },
+    {
+      "modelId": "molmoact",
+      "score": 0.41,
+      "details": {
+        "goal_obj": 0.68,
+        "goal_pos": 0,
+        "goal_sem": 0.85,
+        "goal_task": 0,
+        "spatial_obj": 0.9,
+        "spatial_pos": 0,
+        "spatial_sem": 0.88,
+        "spatial_task": 0,
+        "l10_obj": 0.54,
+        "l10_pos": 0,
+        "l10_sem": 0.74,
+        "l10_task": 0.06,
+        "obj_obj": 0.92,
+        "obj_pos": 0.06,
+        "obj_sem": 0.96,
+        "obj_task": 0
+      }
+    },
+    {
+      "modelId": "aspire",
+      "score": 0.72,
+      "notes": "Source: https://arxiv.org/html/2607.00272. Overall All macro-average across LIBERO-Pro object/goal/spatial suites and Pos/Task perturbations on 50 held-out seeds per suite (Pos: 0.77, Task: 0.67). This protocol is not directly comparable to rows using the legacy LIBERO-PRO detail columns."
+    },
+    {
+      "modelId": "rats",
+      "score": 0.438,
+      "details": {
+        "obj_pos": 0.61,
+        "obj_task": 0.63,
+        "goal_pos": 0.43,
+        "goal_task": 0.36,
+        "spatial_pos": 0.29,
+        "spatial_task": 0.31
+      },
+      "notes": "Primary source: https://arxiv.org/html/2606.19419v1, Table 1 and Sections 4.2–4.3; official project page: https://Playful-RATs.github.io; official repository: https://github.com/Playful-RATs/rats; benchmark definition: https://github.com/Zxy-MLlab/LIBERO-PRO. RATs reports LIBERO-PRO success rates (%) of Object Pos 61, Object Task 63, Goal Pos 43, Goal Task 36, Spatial Pos 29, and Spatial Task 31, with a six-split average of 43.8. The paper evaluates 10 tasks per split with 10 trials per task (600 reported rollouts); percentages are stored as fractions to match this registry. This row covers the six Pos/Task splits reported in the paper and is not directly comparable to legacy rows that include the full 20-column LIBERO-PRO schema or use different test-time systems."
+    }
+  ]
+}

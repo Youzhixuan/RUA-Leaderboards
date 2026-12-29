@@ -13,8 +13,7 @@ Reads data/ and writes, for every agent, its rank
     OUT_DIR/<benchmark>/<agent>/size.svg    among the agents with as many parameters ("4B models")
     OUT_DIR/<benchmark>/<agent>/type.svg    among the agents that act the same way ("Code as policy")
 
-and OUT_DIR/README.md. badges.yml publishes OUT_DIR as the badges branch after every change to data/. READMEs elsewhere link
-to these paths: do not change them.
+and OUT_DIR/README.md. This fork publishes OUT_DIR with GitHub Pages under /badges/.
 
 Each SVG holds its light and its dark colors. Its text is outlines of the site's font (Inter), because GitHub shows an SVG
 without web fonts.
@@ -38,8 +37,11 @@ from fontTools.varLib.instancer import instantiateVariableFont
 REAL_TIME = "Real-time"  # what tells a board from the other one of the same tasks: a badge shows it as a label of its own
 BENCHES = {"libero": "LIBERO", "robodojo": "RoboDojo", "robodojo-realtime": "RoboDojo Real-time", "robolab": "RoboLab-120"}  # folder in data/ -> name on the badge
 TYPES = {"json": "JSON actions", "code": "Code as policy", "mcp": "MCP tools"}  # "interface" in agents.json -> its name on the site
-SITE = "https://leaderboard.ieai.cc"
-RAW = "https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges"
+# Fork change: publish badges alongside the Pages site.
+REPO = os.environ.get("GITHUB_REPOSITORY", "Youzhixuan/RUA-Leaderboards")
+OWNER, PROJECT = REPO.split("/")
+SITE = os.environ.get("SITE_URL", f"https://{OWNER.lower()}.github.io/{PROJECT}").rstrip("/")
+RAW = f"{SITE}/badges"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = f"{HERE}/../../data"
@@ -251,7 +253,7 @@ def main():
             f"For every agent with results on the [RUA Leaderboard]({SITE}/): its rank among all agents, among those of its size and "
             "among those of its type. Copy the lines under the ones you want into your README. "
             "The rank follows the leaderboard, and the colors follow the reader's light or dark theme.", "",
-            "This branch is generated from [`data/`](https://github.com/Littleor/RUA-Leaderboards/tree/main/data): do not edit it."]
+            f"Generated from [`data/`](https://github.com/{REPO}/tree/main/data) for GitHub Pages."]
     for bench in sorted(os.listdir(DATA)):
         if not os.path.exists(f"{DATA}/{bench}/agents.json"):
             continue

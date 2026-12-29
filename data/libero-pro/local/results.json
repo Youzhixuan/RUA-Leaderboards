@@ -1,0 +1,255 @@
+{
+  "unit": "percent",
+  "models": {
+    "spar-9b": {
+      "name": "SPAR-9B",
+      "family": "SPAR",
+      "type": "RUA",
+      "params": "9B",
+      "organization": "Meituan Robotics",
+      "interface": "json",
+      "ruaId": "spar-9b-rl-libero-fast"
+    },
+    "starvla-fast": {
+      "name": "StarVLA-FAST",
+      "params": "3B",
+      "type": "VLA",
+      "family": "StarVLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2604.05014",
+        "code": "https://github.com/starVLA/starVLA"
+      }
+    },
+    "starvla-groot": {
+      "name": "StarVLA-GR00T",
+      "params": "3B+DiT",
+      "type": "VLA",
+      "family": "StarVLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2604.05014",
+        "code": "https://github.com/starVLA/starVLA"
+      }
+    },
+    "abot-m0": {
+      "name": "ABot-M0",
+      "params": "4B+DiT",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2602.11236",
+        "code": "https://github.com/amap-cvlab/ABot-Manipulation"
+      }
+    },
+    "starvla-oft": {
+      "name": "StarVLA-OFT",
+      "params": "4B",
+      "type": "VLA",
+      "family": "StarVLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2604.05014",
+        "code": "https://github.com/starVLA/starVLA"
+      }
+    },
+    "xiaomi-robotics-0": {
+      "name": "Xiaomi-Robotics-0",
+      "params": "4.7B",
+      "type": "VLA",
+      "links": {
+        "paper": "https://arxiv.org/abs/2602.12684",
+        "code": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-0",
+        "project_page": "https://xiaomi-robotics-0.github.io/"
+      }
+    },
+    "qwen3.5-9b": {
+      "name": "Qwen3.5-9B",
+      "params": "9B",
+      "family": "Qwen",
+      "type": "RUA",
+      "links": {
+        "project_page": "https://qwen.ai/blog?id=qwen3.5"
+      }
+    },
+    "qwen3.8-27b": {
+      "name": "Qwen3.8-27B",
+      "params": "27B",
+      "family": "Qwen",
+      "type": "RUA",
+      "links": {
+        "project_page": "https://qwen.ai/blog?id=qwen3.8"
+      }
+    },
+    "pear-27b": {
+      "name": "PEAR-27B",
+      "family": "PEAR",
+      "type": "RUA",
+      "ruaId": "pear-27b"
+    }
+  },
+  "results": [
+    {
+      "modelId": "spar-9b",
+      "checkpoint": "RL-LIBERO-Fast",
+      "mode": "Fast (0-CoT)",
+      "protocol": "macro-1510",
+      "average": 80.25,
+      "source": "spar",
+      "splits": {
+        "task": 80.2,
+        "swap": 62.9
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.F8",
+      "notes": "Figure 8b labels Fast Task and Swap. The shared Language peak has only one blue label. The linked Fast model card lists 79.15%, whereas Table 3 in both paper versions reports 80.25%. The card is not used for ranking.",
+      "checkpointUrl": "https://huggingface.co/manyuan97/SPAR-9B-RL-LIBERO-Fast"
+    },
+    {
+      "modelId": "spar-9b",
+      "checkpoint": "RL-LIBERO-Think",
+      "mode": "Think",
+      "protocol": "macro-1510",
+      "average": 78.11,
+      "source": "spar",
+      "splits": {
+        "language": 96
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.F8",
+      "notes": "The blue 96% label in Figure 8b is attributed to Think. Unlabelled bars were not digitized.",
+      "checkpointUrl": "https://huggingface.co/manyuan97/SPAR-9B-RL-LIBERO-Think"
+    },
+    {
+      "modelId": "spar-9b",
+      "checkpoint": "Co-SFT",
+      "mode": "Fast (0-CoT)",
+      "protocol": "macro-1510",
+      "average": 68.86,
+      "source": "spar",
+      "checkpointUrl": "https://huggingface.co/manyuan97/SPAR-9B-CoSFT"
+    },
+    {
+      "modelId": "spar-9b",
+      "checkpoint": "Co-SFT",
+      "mode": "Think",
+      "protocol": "macro-1510",
+      "average": 73.95,
+      "source": "spar",
+      "checkpointUrl": "https://huggingface.co/manyuan97/SPAR-9B-CoSFT"
+    },
+    {
+      "modelId": "starvla-fast",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 44.34,
+      "source": "spar",
+      "actionHead": "FAST Action"
+    },
+    {
+      "modelId": "starvla-groot",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 43.96,
+      "source": "spar",
+      "actionHead": "Flow DiT-B",
+      "splits": {
+        "swap": 0
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.SS2"
+    },
+    {
+      "modelId": "abot-m0",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 49.73,
+      "source": "spar",
+      "actionHead": "DiT Manifold",
+      "splits": {
+        "swap": 2.1
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.SS2"
+    },
+    {
+      "modelId": "starvla-oft",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 50.29,
+      "source": "spar",
+      "actionHead": "Parallel MLP/L1",
+      "splits": {
+        "swap": 0
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.SS2"
+    },
+    {
+      "modelId": "xiaomi-robotics-0",
+      "checkpoint": null,
+      "mode": null,
+      "protocol": "macro-1510",
+      "average": 49.67,
+      "source": "spar",
+      "actionHead": "16L Flow DiT",
+      "splits": {
+        "swap": 1.6
+      },
+      "splitSource": "https://arxiv.org/html/2612.22941v2#S5.SS2"
+    },
+    {
+      "modelId": "qwen3.5-9b",
+      "checkpoint": "Base",
+      "mode": "Fast (0-CoT)",
+      "protocol": "macro-1510",
+      "average": 0,
+      "source": "spar"
+    },
+    {
+      "modelId": "qwen3.8-27b",
+      "checkpoint": "Base",
+      "mode": "xhigh (CoT)",
+      "protocol": "macro-1510",
+      "average": 1.89,
+      "source": "spar"
+    },
+    {
+      "modelId": "pear-27b",
+      "checkpoint": "LIBERO only",
+      "mode": "low",
+      "protocol": "macro-1510",
+      "average": 18.55,
+      "source": "spar",
+      "notes": "SPAR Table 3 reports low reasoning effort (0.86k tokens) on the LIBERO checkpoint."
+    },
+    {
+      "modelId": "pear-27b",
+      "checkpoint": "LIBERO only",
+      "mode": "xhigh",
+      "protocol": "pear-8000",
+      "average": 62.1,
+      "source": "pear",
+      "splits": {
+        "language": 73.3,
+        "object": 60.2,
+        "swap": 57.5,
+        "task": 57.4
+      },
+      "notes": "SPAR Table 3 also lists this value. The more specific PEAR Appendix C protocol is shown separately from SPAR’s 1,510 episodes. The two sources do not establish that the runs are identical.",
+      "alsoListed": "spar"
+    },
+    {
+      "modelId": "pi0.5",
+      "checkpoint": "LIBERO SFT",
+      "mode": null,
+      "protocol": "pear-suites",
+      "average": 53.3,
+      "source": "pear",
+      "params": "3B+Exp.",
+      "splits": {
+        "language": 95.8,
+        "object": 96,
+        "swap": 20.8,
+        "task": 0.75
+      },
+      "notes": "SPAR Table 3 also lists this value. The more specific PEAR Appendix C protocol is shown separately from SPAR’s 1,510 episodes. The two sources do not establish that the runs are identical.",
+      "alsoListed": "spar"
+    }
+  ]
+}

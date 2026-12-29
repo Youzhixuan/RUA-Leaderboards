@@ -1,0 +1,142 @@
+{
+  "benchmark": "libero-pro",
+  "website": "https://github.com/Zxy-MLlab/LIBERO-PRO",
+  "paper": "https://arxiv.org/abs/2510.03827",
+  "protocols": {
+    "macro-1510": {
+      "title": "Four perturbations · 1,510 episodes",
+      "verified": true,
+      "episodes": 1510,
+      "aggregation": "macro",
+      "splits": {
+        "language": 400,
+        "object": 370,
+        "swap": 380,
+        "task": 360
+      },
+      "excluded": [
+        "none",
+        "env"
+      ],
+      "description": "10 episodes per task. The four success rates have equal weight. Original and environment splits are excluded.",
+      "url": "https://arxiv.org/html/2612.22941v2#A6.T13"
+    },
+    "pear-8000": {
+      "title": "Four perturbations · 8,000 episodes",
+      "verified": true,
+      "episodes": 8000,
+      "aggregation": "macro",
+      "splits": {
+        "language": 2000,
+        "object": 2000,
+        "swap": 2000,
+        "task": 2000
+      },
+      "excluded": [
+        "none",
+        "env"
+      ],
+      "description": "PEAR reports 2,000 episodes per perturbation. The mean excludes unperturbed tasks and environment changes.",
+      "url": "https://arxiv.org/html/2611.18562v2#A3.T3"
+    },
+    "pear-suites": {
+      "title": "Four perturbations · suite averages",
+      "verified": true,
+      "aggregation": "macro",
+      "excluded": [
+        "none",
+        "env"
+      ],
+      "description": "PEAR averages the four suites from LIBERO-PRO v1 Tables 2–5 for each perturbation, then reports the mean across perturbations.",
+      "url": "https://arxiv.org/html/2611.18562v2#A3.T3"
+    },
+    "aspire-3000": {
+      "title": "Swap and Task · 3,000 episodes",
+      "verified": true,
+      "episodes": 3000,
+      "aggregation": "macro",
+      "excluded": [
+        "none",
+        "env",
+        "language",
+        "object",
+        "l10"
+      ],
+      "description": "Object, Goal and Spatial suites only. Six splits, 10 tasks per split and 50 held-out seeds per task. One program per task.",
+      "url": "https://arxiv.org/html/2607.00272v2#A2.T5"
+    },
+    "rats-600": {
+      "title": "Swap and Task · 600 episodes",
+      "verified": true,
+      "episodes": 600,
+      "aggregation": "macro",
+      "excluded": [
+        "none",
+        "env",
+        "language",
+        "object",
+        "l10"
+      ],
+      "description": "Object, Goal and Spatial suites only. Mean over six splits, 10 tasks per split and 10 initializations per task.",
+      "url": "https://arxiv.org/html/2606.19419v1#S4.T1"
+    },
+    "legacy-env": {
+      "title": "Four suites · 20 reported metrics",
+      "verified": false,
+      "description": "Includes environment scores. The registry does not specify the total's weights, episode count or treatment of original tasks. See model pages for the suite scores.",
+      "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard"
+    },
+    "legacy": {
+      "title": "Four suites · 16 reported metrics",
+      "verified": false,
+      "description": "No environment scores reported. The aggregation, number of trials and inclusion of original tasks are unclear. See model pages for the suite scores.",
+      "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard"
+    },
+    "unverified": {
+      "title": "Other reports",
+      "verified": false,
+      "description": "The source does not establish a comparable evaluation protocol. These entries have no rank."
+    }
+  },
+  "sources": {
+    "spar": {
+      "label": "Original Paper",
+      "paper": "https://arxiv.org/abs/2612.22941",
+      "version": "v1",
+      "table": "Table 3",
+      "url": "https://arxiv.org/html/2612.22941v1#S5.T3",
+      "verifiedVersion": "v2",
+      "verifiedUrl": "https://arxiv.org/html/2612.22941v2#S5.T3",
+      "resultType": "Paper Reported"
+    },
+    "pear": {
+      "label": "Original Paper",
+      "paper": "https://arxiv.org/abs/2611.18562",
+      "version": "v2",
+      "table": "Table 3",
+      "url": "https://arxiv.org/html/2611.18562v2#A3.T3",
+      "resultType": "Paper Reported"
+    },
+    "aspire": {
+      "label": "Original Paper",
+      "paper": "https://arxiv.org/abs/2607.00272",
+      "version": "v2",
+      "table": "Table 5",
+      "url": "https://arxiv.org/html/2607.00272v2#A2.T5",
+      "resultType": "Paper Reported"
+    },
+    "rats": {
+      "label": "Original Paper",
+      "paper": "https://arxiv.org/abs/2606.19419",
+      "version": "v1",
+      "table": "Table 1",
+      "url": "https://arxiv.org/html/2606.19419v1#S4.T1",
+      "resultType": "Paper Reported"
+    },
+    "official": {
+      "label": "LIBERO-PRO",
+      "url": "https://github.com/Zxy-MLlab/LIBERO-PRO#-libero-pro-model-leaderboard",
+      "resultType": "Benchmark Reported"
+    }
+  }
+}

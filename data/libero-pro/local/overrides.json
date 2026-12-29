@@ -1,0 +1,72 @@
+{
+  "models": {
+    "pi0.5": {
+      "type": "VLA",
+      "family": "π",
+      "protocol": "legacy-env",
+      "checkpoint": "Single official checkpoint",
+      "source": "official"
+    },
+    "openvla": {
+      "type": "VLA",
+      "family": "OpenVLA",
+      "protocol": "legacy-env",
+      "checkpoint": "Four official suite checkpoints",
+      "source": "official"
+    },
+    "x-vla": {
+      "type": "VLA",
+      "protocol": "legacy",
+      "source": "official"
+    },
+    "pi0": {
+      "type": "VLA",
+      "family": "π",
+      "protocol": "legacy-env",
+      "checkpoint": "Single official checkpoint",
+      "source": "official"
+    },
+    "molmoact": {
+      "type": "VLA",
+      "protocol": "legacy",
+      "source": "official"
+    },
+    "aspire": {
+      "type": "RUA",
+      "interface": "code",
+      "protocol": "aspire-3000",
+      "source": "aspire",
+      "expected": 72,
+      "mode": "Opus 4.6 in Claude Code",
+      "links": {
+        "code": "https://github.com/NVlabs/ASPIRE"
+      },
+      "splits": {
+        "swap": 77,
+        "task": 67
+      },
+      "details": {
+        "obj_pos": 98,
+        "obj_task": 95,
+        "goal_pos": 81,
+        "goal_task": 45,
+        "spatial_pos": 51,
+        "spatial_task": 60
+      }
+    },
+    "rats": {
+      "type": "RUA",
+      "interface": "code",
+      "protocol": "rats-600",
+      "source": "rats",
+      "expected": 43.8,
+      "mode": "In-domain"
+    }
+  },
+  "aliases": {
+    "spar-9b-rl-libero-fast": "spar-9b",
+    "spar-9b-rl-libero-think": "spar-9b",
+    "spar-9b-cosft": "spar-9b"
+  },
+  "corrections": []
+}

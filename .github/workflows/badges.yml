@@ -1,36 +1,21 @@
-name: Update rank badges
-
-# Draws every agent's badge from data/ and publishes them as the badges branch: one commit, no history.
-# READMEs elsewhere link to that branch: do not delete or rename it.
+# Fork change: Pages now publishes badges together with the site.
+name: Check rank badges
 on:
-  push:
-    branches: [main]
-    paths: ["data/**", ".github/badges/**", ".github/workflows/badges.yml"]
+  pull_request:
+    paths: ["data/**", ".github/badges/**", "requirements-badges.txt"]
   workflow_dispatch:
-
 permissions:
-  contents: write
-
-concurrency: badges
-
+  contents: read
 jobs:
-  publish:
-    if: ${{ !github.event.repository.fork }}
+  badges:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: main
           persist-credentials: false
-      - run: pipx run .github/badges/draw.py out
-      - name: Replace the badges branch
-        working-directory: out
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git init -q -b badges
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Badges for ${GITHUB_SHA::7}"
-          git push --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" badges
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-badges.txt
+      - run: python .github/badges/draw.py dist/badges

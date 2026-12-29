@@ -1,13 +1,13 @@
 <div align="center">
 
-<p><a href="https://leaderboard.ieai.cc/"><picture>
+<p><a href="https://youzhixuan.github.io/RUA-Leaderboards/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
   <img src="assets/logo.svg" alt="RUA Leaderboard" width="340">
 </picture></a></p>
 
 ### Robot-use Agents (RUA), judged sample by sample
 
-<a href="https://leaderboard.ieai.cc/"><img src="assets/badges/leaderboard.svg" alt="Leaderboard website"></a>
+<a href="https://youzhixuan.github.io/RUA-Leaderboards/"><img src="assets/badges/leaderboard.svg" alt="Leaderboard website"></a>
 <a href="SUBMIT.md"><img src="assets/badges/submit.svg" alt="Submit your RUA"></a>
 <a href="https://arxiv.org/abs/2612.21840"><img src="assets/badges/paper.svg" alt="TurboRUA paper (arXiv)"></a>
 
@@ -30,9 +30,9 @@
 
 </div>
 
-**RUA Leaderboard** compares robot-use agents (RUAs): vision-language models that operate a robot through actions, code or tool calls. It covers **[LIBERO](#libero)**, **[RoboDojo](#robodojo)**, **[RoboLab-120](#robolab-120)** and **[RoboDojo Real-time](#robodojo-real-time)**, where the world goes on while the agent thinks. This repository records **which samples each agent passed**; the [website](https://leaderboard.ieai.cc/) opens the rollouts behind them.
+**RUA Leaderboard** compares robot-use agents (RUAs): vision-language models that operate a robot through actions, code or tool calls. It covers **[LIBERO](#libero)**, **[LIBERO-PRO](#libero-pro)**, **[RoboDojo](#robodojo)**, **[RoboLab-120](#robolab-120)** and **[RoboDojo Real-time](#robodojo-real-time)**, where the world goes on while the agent thinks. The original boards record **which samples each agent passed** and the [website](https://youzhixuan.github.io/RUA-Leaderboards/) opens the rollouts behind them.
 
-<p align="center"><a href="https://leaderboard.ieai.cc/"><picture>
+<p align="center"><a href="https://youzhixuan.github.io/RUA-Leaderboards/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.webp">
   <img src="assets/hero.webp" width="100%" alt="Eight agents scored on the same ten samples; one of those rollouts is open, with what the agent wrote in its last turn next to the 3D replay">
 </picture></a></p>
@@ -40,6 +40,30 @@
 - **Score any subset.** [Average the samples a paper used](#score-a-subset), without re-running anything.
 - **Read every turn.** What the agent was told, what it wrote back and what the robot then did.
 - **Replay it in 3D.** Rollouts play back from the simulator's states, at any step and from any angle.
+
+## LIBERO-PRO
+
+[Open LIBERO-PRO](https://youzhixuan.github.io/RUA-Leaderboards/libero-pro/) · [Review the scores](data/libero-pro/generated/leaderboard.json) · [Submit a paper result](docs/SUBMIT_PRO.md) · [中文维护指南](docs/MAINTENANCE_ZH.md)
+
+This fork of [Littleor/RUA-Leaderboards](https://github.com/Littleor/RUA-Leaderboards) adds a separate board for VLA and RUA policies. It keeps the original sample data and links each rollout to the [original viewer](https://leaderboard.ieai.cc/). Its CDN restricts direct playback to approved origins.
+
+- Filter by model type, action interface and evaluation protocol. Each comparable group has its own ranks. Unverified protocols show published scores without ranks.
+- The [VLA Leaderboard import](docs/VLA_SOURCES.md) is a static extract of the LIBERO-PRO registry. The [paper audit](docs/SPAR_SOURCES.md) covers SPAR, its baselines and PEAR. Published aggregates have no episode viewer.
+- [SPAR Table 3](https://arxiv.org/html/2612.22941v2#S5.T3) gives 80.25% Fast and 78.11% Think after RL, and 68.86% Fast and 73.95% Think after Co-SFT. These results use 1,510 perturbed episodes and a four-category macro-average.
+
+### Build and sync
+
+Use Node.js 22, Python 3.12 and Git. Run from the repository root.
+
+```sh
+npm ci --ignore-scripts
+python -m pip install -r requirements-badges.txt
+npm test
+npm run build
+npm run preview
+```
+
+The preview prints the URL with the repository prefix. The build reads `GITHUB_REPOSITORY` or the GitHub origin. Set `BASE_PATH=/` for root hosting. The [sync workflow](.github/workflows/sync-upstreams.yml) checks RUA main, the published RUA frontend and VLA every day at 00:00 UTC. Run `python scripts/sync-upstreams.py both` from a clean clone for a local update. See [operations and rollback](docs/SYNC_ZH.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## News
 
@@ -51,13 +75,13 @@
 - **2026-12-25 · [RoboLab-120](#robolab-120):** Added 3D replay support and opened submissions (with a 120-sample preview by PEAR-27B).
 - **2026-12-24 · [LIBERO](#libero):** Added community submissions [SPAR-9B-RL-LIBERO-Fast](https://github.com/Littleor/RUA-Leaderboards/pull/1) (**98.9%**), [PyRUA-Coder-1.0](https://github.com/Littleor/RUA-Leaderboards/pull/2) (**89.8%**), [SmolRUA-VL-2B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/3) (**89.6%**), [SmolRUA-Omni-2B-SFT](https://github.com/Littleor/RUA-Leaderboards/pull/3) (**84.8%**), and [PEAR-Go-27B](https://github.com/Littleor/RUA-Leaderboards/pull/4) (**76.5%**).
 - **2026-12-24 · [RoboDojo](#robodojo):** Added 3D replay support and opened submissions.
-- **2026-12-23 · [LIBERO](#libero):** Released the [website](https://leaderboard.ieai.cc/) with the initial LIBERO leaderboard and 3D replays.
+- **2026-12-23 · [LIBERO](#libero):** Released the [website](https://youzhixuan.github.io/RUA-Leaderboards/) with the initial LIBERO leaderboard and 3D replays.
 
-Every agent added has its own entry on the [News page](https://leaderboard.ieai.cc/news/).
+Every agent added has its own entry on the [News page](https://youzhixuan.github.io/RUA-Leaderboards/news/).
 
 ## Results
 
-One table per benchmark: [LIBERO](#libero), [RoboDojo](#robodojo), [RoboLab-120](#robolab-120) and [RoboDojo Real-time](#robodojo-real-time). The last three are open for submissions.
+The original sample boards cover [LIBERO](#libero), [RoboDojo](#robodojo), [RoboLab-120](#robolab-120) and [RoboDojo Real-time](#robodojo-real-time). See also the [LIBERO-PRO board](#libero-pro) for published aggregates.
 
 ### LIBERO
 
@@ -159,7 +183,7 @@ spatial-00-00,1
 spatial-00-01,1
 ```
 
-Prompts, model outputs and 3D replays are on the [website](https://leaderboard.ieai.cc/), where you can open the rollouts one by one. Here, only the samples in [`example/`](example) have traces and states.
+Prompts, model outputs and 3D replays are on the [website](https://youzhixuan.github.io/RUA-Leaderboards/), where you can open the rollouts one by one. Here, only the samples in [`example/`](example) have traces and states.
 
 A sample is `<suite>-<task>-<initial state>`. `spatial-00-07` is LIBERO-Spatial, task 0, initial state 7, in LIBERO's default task order and with its own init-state files.
 
@@ -215,28 +239,28 @@ Put your run in one folder, upload it to Hugging Face and [open a pull request](
 | [`check.py`](check.py) | checks the folder you submit, prints its scores and writes the CSV for the pull request |
 | [`example/`](example) | two real samples each of [LIBERO](example/libero), [RoboDojo](example/robodojo) and [RoboLab-120](example/robolab) in the submission format |
 
-Found a wrong result? [Open an issue](https://github.com/Littleor/RUA-Leaderboards/issues) with the agent and the sample id.
+Found a wrong result? [Open an issue](https://github.com/Youzhixuan/RUA-Leaderboards/issues) with the agent and the sample id.
 
 ## Badge
 
 Every agent with results here has a badge with its rank. Put it in your README with one line, using your agent's `id` from [`agents.json`](data/libero/agents.json):
 
-[![TurboRUA-RL on the RUA Leaderboard](https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/libero/turborua-4b-rl.svg)](https://leaderboard.ieai.cc/model/turborua-4b-rl/)
+[![TurboRUA-RL on the RUA Leaderboard](https://youzhixuan.github.io/RUA-Leaderboards/badges/libero/turborua-4b-rl.svg)](https://youzhixuan.github.io/RUA-Leaderboards/model/turborua-4b-rl/)
 
 ```markdown
-[![TurboRUA-RL on the RUA Leaderboard](https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/libero/turborua-4b-rl.svg)](https://leaderboard.ieai.cc/model/turborua-4b-rl/)
+[![TurboRUA-RL on the RUA Leaderboard](https://youzhixuan.github.io/RUA-Leaderboards/badges/libero/turborua-4b-rl.svg)](https://youzhixuan.github.io/RUA-Leaderboards/model/turborua-4b-rl/)
 ```
 
 There are two more, with the rank among the agents of the same size and among those of the same type. Add `/size` or `/type` after the `id`, and link them to the board with that filter on:
 
-[![TurboRUA-RL on the RUA Leaderboard (4B models)](https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/libero/turborua-4b-rl/size.svg)](https://leaderboard.ieai.cc/?size=4B#board)
-[![CaPtain-4B on the RUA Leaderboard (Code as policy)](https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/libero/captain-4b/type.svg)](https://leaderboard.ieai.cc/?type=code#board)
+[![TurboRUA-RL on the RUA Leaderboard (4B models)](https://youzhixuan.github.io/RUA-Leaderboards/badges/libero/turborua-4b-rl/size.svg)](https://youzhixuan.github.io/RUA-Leaderboards/?size=4B#board)
+[![CaPtain-4B on the RUA Leaderboard (Code as policy)](https://youzhixuan.github.io/RUA-Leaderboards/badges/libero/captain-4b/type.svg)](https://youzhixuan.github.io/RUA-Leaderboards/?type=code#board)
 
 ```markdown
-[![TurboRUA-RL on the RUA Leaderboard (4B models)](https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/libero/turborua-4b-rl/size.svg)](https://leaderboard.ieai.cc/?size=4B#board)
+[![TurboRUA-RL on the RUA Leaderboard (4B models)](https://youzhixuan.github.io/RUA-Leaderboards/badges/libero/turborua-4b-rl/size.svg)](https://youzhixuan.github.io/RUA-Leaderboards/?size=4B#board)
 ```
 
-- [**All badges**](https://github.com/Littleor/RUA-Leaderboards/tree/badges#readme), each with its line to copy. Your agent's page on the website has them too.
+- [**All badges**](https://youzhixuan.github.io/RUA-Leaderboards/badges/README.md), each with its line to copy. Your agent's page on the website has them too.
 - The rank updates by itself when the leaderboard changes.
 - It follows the reader's light or dark theme.
 

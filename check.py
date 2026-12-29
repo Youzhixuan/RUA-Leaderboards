@@ -89,8 +89,11 @@ REQUIRED = {
 EXAMPLE = {"libero": "spatial-00-07", "robodojo": "stack_bowls-07", REALTIME: "make_kong-07", "robolab": "BananaInBowlTask-07"}
 INTERFACES = ("json", "code", "mcp")
 EVALUATION = ("gpus", "hours", "latency", "code", "notes")  # all optional
-SITE = "https://leaderboard.ieai.cc"
-BADGES = "https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges"
+# Fork change: publish badges alongside the Pages site.
+REPO = os.environ.get("GITHUB_REPOSITORY", "Youzhixuan/RUA-Leaderboards")
+OWNER, PROJECT = REPO.split("/")
+SITE = os.environ.get("SITE_URL", f"https://{OWNER.lower()}.github.io/{PROJECT}").rstrip("/")
+BADGES = f"{SITE}/badges"
 SHOW = 5  # examples printed per kind of problem
 
 errors, warnings = collections.defaultdict(list), collections.defaultdict(list)

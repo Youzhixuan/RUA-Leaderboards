@@ -1,3 +1,7 @@
+<!-- Fork change: submission links and badges target the fork. -->
+
+For published LIBERO-PRO scores, [submit a paper result](docs/SUBMIT_PRO.md).
+
 # Submit results
 
 Three steps: put your run in one folder, upload it to Hugging Face, open a pull request with the scores. We verify it and add it to the board.
@@ -16,7 +20,7 @@ This page is the same for every benchmark. Each benchmark's guide adds its sampl
 | **How often** | once per sample | once per sample | once per sample | 10 runs of each task |
 | **Only a part of it?** | no, all 2,000 | no, all 2,100 | no, all 250 | no, all 1,200 |
 | **A rollout crashed?** | it counts as a failure | up to two more tries, only if the simulator crashed | up to two more tries, only if the simulator or the model server crashed | run that one again, only if the simulator or a server cut it off |
-| **Already ran it, without recorded states?** | no need to run it again: carry out the logged actions once more and record then | [ask us](https://github.com/Littleor/RUA-Leaderboards/issues) before you run it again | it has to be run again | no need to run it again: carry out the logged actions once more and record then |
+| **Already ran it, without recorded states?** | no need to run it again: carry out the logged actions once more and record then | [ask us](https://github.com/Youzhixuan/RUA-Leaderboards/issues) before you run it again | it has to be run again | no need to run it again: carry out the logged actions once more and record then |
 | **Guide** | [LIBERO](submission/libero/SUBMIT.md#how-much-to-run) | [RoboDojo](submission/robodojo/SUBMIT.md#how-much-to-run) | [RoboDojo Real-time](submission/robodojo-realtime/SUBMIT.md#how-much-to-run) | [RoboLab-120](submission/robolab/SUBMIT.md#how-much-to-run) |
 
 - **Full runs only**, on every benchmark. `check.py` lists the samples that are missing, and prints `READY` only when none is.
@@ -29,7 +33,7 @@ This page is the same for every benchmark. Each benchmark's guide adds its sampl
 **Using a coding agent?** Give it this line, with your benchmark and folder:
 
 ```
-Read https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/main/SUBMIT.md and submit my <benchmark> results in <folder> to the RUA Leaderboard.
+Read https://raw.githubusercontent.com/Youzhixuan/RUA-Leaderboards/main/SUBMIT.md and submit my <benchmark> results in <folder> to the RUA Leaderboard.
 ```
 
 ## 1. Prepare the folder
@@ -128,7 +132,7 @@ This is what the 3D replay plays. What to record depends on the simulator, and e
 
 ### README.md
 
-The dataset card shown on Hugging Face. Include your agent's information and links, explain that the repository holds evaluation results submitted to the [RUA Leaderboard](https://leaderboard.ieai.cc/), and pre-place your rank badge using the same `<id>` you will add to `agents.json` in step 3:
+The dataset card shown on Hugging Face. Include your agent's information and links, explain that the repository holds evaluation results submitted to the [RUA Leaderboard](https://youzhixuan.github.io/RUA-Leaderboards/), and pre-place your rank badge using the same `<id>` you will add to `agents.json` in step 3:
 
 ```markdown
 ---
@@ -141,11 +145,11 @@ tags:
 
 # My-Agent — LIBERO Evaluation Results
 
-[![My-Agent on the RUA Leaderboard](https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/libero/my-agent-4b.svg)](https://leaderboard.ieai.cc/model/my-agent-4b/)
+[![My-Agent on the RUA Leaderboard](https://youzhixuan.github.io/RUA-Leaderboards/badges/libero/my-agent-4b.svg)](https://youzhixuan.github.io/RUA-Leaderboards/model/my-agent-4b/)
 
-This dataset contains the full evaluation rollouts (per-sample outcomes, model traces and simulator states) of **My-Agent** on LIBERO, submitted to the [RUA Leaderboard](https://leaderboard.ieai.cc/).
+This dataset contains the full evaluation rollouts (per-sample outcomes, model traces and simulator states) of **My-Agent** on LIBERO, submitted to the [RUA Leaderboard](https://youzhixuan.github.io/RUA-Leaderboards/).
 
-Watch interactive 3D replays and inspect every turn on the [RUA Leaderboard agent page](https://leaderboard.ieai.cc/model/my-agent-4b/).
+Watch interactive 3D replays and inspect every turn on the [RUA Leaderboard agent page](https://youzhixuan.github.io/RUA-Leaderboards/model/my-agent-4b/).
 
 ## Agent
 
@@ -170,17 +174,17 @@ Watch interactive 3D replays and inspect every turn on the [RUA Leaderboard agen
 - `states/` — recorded simulator states for 3D replay
 - `images/` — camera images seen by the model (if included)
 
-Format and verification: [Littleor/RUA-Leaderboards](https://github.com/Littleor/RUA-Leaderboards).
+Format and verification: [Youzhixuan/RUA-Leaderboards](https://github.com/Youzhixuan/RUA-Leaderboards).
 ```
 
 Use the badge image and agent page URL for your benchmark (replace `<id>` with your agent's id from `agents.json`):
 
 | Benchmark | Badge image | Agent page |
 |---|---|---|
-| LIBERO | `https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/libero/<id>.svg` | `https://leaderboard.ieai.cc/model/<id>/` |
-| RoboDojo | `https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/robodojo/<id>.svg` | `https://leaderboard.ieai.cc/robodojo/model/<id>/` |
-| RoboDojo Real-time | `https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/robodojo-realtime/<id>.svg` | `https://leaderboard.ieai.cc/robodojo-realtime/model/<id>/` |
-| RoboLab-120 | `https://raw.githubusercontent.com/Littleor/RUA-Leaderboards/badges/robolab/<id>.svg` | `https://leaderboard.ieai.cc/robolab/model/<id>/` |
+| LIBERO | `https://youzhixuan.github.io/RUA-Leaderboards/badges/libero/<id>.svg` | `https://youzhixuan.github.io/RUA-Leaderboards/model/<id>/` |
+| RoboDojo | `https://youzhixuan.github.io/RUA-Leaderboards/badges/robodojo/<id>.svg` | `https://youzhixuan.github.io/RUA-Leaderboards/robodojo/model/<id>/` |
+| RoboDojo Real-time | `https://youzhixuan.github.io/RUA-Leaderboards/badges/robodojo-realtime/<id>.svg` | `https://youzhixuan.github.io/RUA-Leaderboards/robodojo-realtime/model/<id>/` |
+| RoboLab-120 | `https://youzhixuan.github.io/RUA-Leaderboards/badges/robolab/<id>.svg` | `https://youzhixuan.github.io/RUA-Leaderboards/robolab/model/<id>/` |
 
 - The badge image is generated automatically once your pull request is merged (before then it shows as broken or alt text) and updates by itself whenever the leaderboard changes.
 - Two more badges show your rank among the agents of the same size (`<id>/size.svg`) and of the same type (`<id>/type.svg`). See [Badge](README.md#badge).
@@ -199,7 +203,7 @@ Keep the `-eval-results` suffix on the Hugging Face dataset name (e.g. `<you>/my
 
 ## 3. Open a pull request
 
-[Fork this repository](https://github.com/Littleor/RUA-Leaderboards/fork) and change two files, in your benchmark's folder, `data/libero/`, `data/robodojo/`, `data/robodojo-realtime/` or `data/robolab/`:
+[Fork this repository](https://github.com/Youzhixuan/RUA-Leaderboards/fork) and change two files, in your benchmark's folder, `data/libero/`, `data/robodojo/`, `data/robodojo-realtime/` or `data/robolab/`:
 
 | File | |
 |---|---|
@@ -245,4 +249,4 @@ If something does not match, we reply in the pull request. Runs that differ from
 3. Run `check.py` until it prints `READY`. Do not change results to make it pass. Fill the printed scores into `README.md` and run `check.py` again if needed.
 4. Look for private content (local paths, host names, keys) in the files and show them what you found.
 5. Ask before uploading, because the dataset is public, and name the Hugging Face repository `<you>/<agent>-<benchmark>-eval-results`. Ask again before opening the pull request.
-6. Open the pull request with `gh pr create --repo Littleor/RUA-Leaderboards --body-file <file>`. Write that file from [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and keep its headings. Let them tick the boxes under Confirm, or ask them before you do.
+6. Open the pull request with `gh pr create --repo Youzhixuan/RUA-Leaderboards --body-file <file>`. Write that file from [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and keep its headings. Let them tick the boxes under Confirm, or ask them before you do.

@@ -1,3 +1,4 @@
+<!-- Fork change: issue links target the fork. -->
 # Submit RoboDojo results
 
 [`SUBMIT.md`](../../SUBMIT.md) has the three steps and the files every benchmark shares. Read it first; this page adds what is particular to [RoboDojo](https://github.com/RoboDojo-Benchmark/RoboDojo).
@@ -17,7 +18,7 @@
 | **The simulator crashed?** | Run the sample again, at most twice. After three crashes it is a failure. |
 | **RoboDojo finds a layout unstable?** | The config's next spare layout takes its place, see [Samples](#samples). |
 | **The agent failed, gave up or ran out of steps?** | It is a failure. Do not run it again. |
-| **Already ran it?** | Fine, if you recorded the states. If not, [open an issue](https://github.com/Littleor/RUA-Leaderboards/issues) before you run everything again, see [below](#states-and-scenes). |
+| **Already ran it?** | Fine, if you recorded the states. If not, [open an issue](https://github.com/Youzhixuan/RUA-Leaderboards/issues) before you run everything again, see [below](#states-and-scenes). |
 
 ## Samples
 
@@ -25,7 +26,7 @@ A **sample** is `<config>-<layout>`, e.g. `stack_bowls-07` or `hang_mugs_random-
 
 - The 12 Generalization tasks have 25 standard samples and 25 `_random` ones, the other 30 tasks have 50 each. [`tasks.csv`](../../data/robodojo/tasks.csv) lists them.
 - Run each config's first layouts: `00`-`24` or `00`-`49`.
-- **Unstable layouts are replaced**, as RoboDojo's own client does. If its check rejects a layout at the reset, or PhysX breaks during the episode, that layout does not count and the config's next spare one (`25` or `50`, then the one after) takes its place. List what was replaced in `protocol.replaced_layouts`. If a config runs out of spare ones, [open an issue](https://github.com/Littleor/RUA-Leaderboards/issues).
+- **Unstable layouts are replaced**, as RoboDojo's own client does. If its check rejects a layout at the reset, or PhysX breaks during the episode, that layout does not count and the config's next spare one (`25` or `50`, then the one after) takes its place. List what was replaced in `protocol.replaced_layouts`. If a config runs out of spare ones, [open an issue](https://github.com/Youzhixuan/RUA-Leaderboards/issues).
 - **Everything else counts**, apart from the crashes above.
 
 [`example/robodojo/`](../../example/robodojo) has two real samples of SPAR-9B-RL-RoboDojo, one success and one failure, without their camera images.
@@ -98,7 +99,7 @@ recorder.save(f"states/{sample}.npz", f"scenes/{sample}.usdc")
 - **Scenes** refer to RoboDojo's assets and hold none themselves. That is why we need the commit in `software.robodojo_assets`.
 - A full run takes about 7 GB without images: under 2 MB for most samples, 20 to 50 MB for those with cloth or liquid.
 
-**Already ran without recording?** [Open an issue](https://github.com/Littleor/RUA-Leaderboards/issues) before you run everything again. We have not tested whether replaying logged actions gives the same episodes in Isaac Sim, and nothing may be made up in their place.
+**Already ran without recording?** [Open an issue](https://github.com/Youzhixuan/RUA-Leaderboards/issues) before you run everything again. We have not tested whether replaying logged actions gives the same episodes in Isaac Sim, and nothing may be made up in their place.
 
 ## Scores
 
